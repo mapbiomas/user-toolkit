@@ -720,52 +720,93 @@ var notes = {
         "mapbiomas-paraguay": {
             "label": "MapBiomas Fuego Paraguay",
             "language": "es-ES",
-            "source": "manual",
+            "source": "platform",
             "paragraphs": [
                 {
-                    "heading": true,
+                    "heading": false,
                     "parts": [
-                        "NOTA INFORMATIVA - MapBiomas Fuego Colección 1"
+                        "Actualizado: 11/2026"
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "La Colección 1 de MapBiomas Fuego Paraguay presenta el mapeo de cicatrices de fuego en Paraguay para el período de 1999 a 2024. Los datos anuales y mensuales incluyen: (a) área quemada anual, (b) área quemada mensual, (c) frecuencia de fuego y (d) área quemada acumulada."
+                        "La Colección 2 de MapBiomas Fuego Paraguay reúne información sobre las áreas afectadas por incendios para el período 1985–2025. El mapeo de áreas quemadas se basó en mosaicos anuales de imágenes satelitales Landsat con una resolución de 30 metros. Se cuenta con productos anuales y mensuales que permiten analizar la dinámica del fuego en el territorio nacional."
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "Los datos anuales, acumulados y de frecuencia también están disponibles por clases de uso y cobertura del suelo, con base en la Colección 2 de MapBiomas."
+                        "Los productos disponibles incluyen:"
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "Para más información sobre la metodología, consulte el ",
+                        "a) Superficie quemada anual."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "b) Superficie quemada mensual."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "c) Frecuencia de ocurrencia de incendios."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "d) Área quemada acumulada."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "e) Tamaño de las cicatrices de fuego."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "f) Año de la última ocurrencia de fuego."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Los datos anuales también están disponibles por clases de Cobertura y Uso de Suelo, con base en la Colección 3 de MapBiomas Paraguay."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "La metodología utilizada para la generación de estos productos puede consultarse en:"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
                         {
-                            "text": "ATBD",
-                            "url": "https://s3.amazonaws.com/mapbiomas-public/ATBD/ATBD_MapBiomas_Fuego_Collection1.pdf"
-                        },
-                        "."
+                            "text": "https://paraguay.mapbiomas.org/metodologia-mapbiomas-fuego/",
+                            "url": "https://paraguay.mapbiomas.org/metodologia-mapbiomas-fuego/"
+                        }
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "Si tiene sugerencias, críticas e ideas para mejorar el trabajo, contáctenos por correo electrónico: ",
-                        {
-                            "text": "contato@mapbiomas.org",
-                            "url": "mailto:contato@mapbiomas.org"
-                        },
-                        "."
+                        "Los datos de MapBiomas son públicos, abiertos y gratuitos bajo licencia Creative Commons CC-BY, siempre que se cite la fuente utilizando el siguiente formato:"
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "Los datos de MapBiomas son públicos, abiertos y gratuitos bajo licencia Creative Commons CC-BY y con referencia a la fuente, observando el siguiente formato: \"Proyecto MapBiomas - Colección [VERSIÓN] de MapBiomas Fuego en Paraguay, accedido en [FECHA] a través del enlace: [ENLACE]\"."
+                        "\"Proyecto MapBiomas – Colección 2 de MapBiomas Fuego Paraguay, accedido en [fecha] a través del enlace: [enlace]\"."
                     ]
                 }
             ]

@@ -72,6 +72,7 @@
  *            which stopped answering
  *    2.3.2 - The logo comes from core/v1/logos.js as a data URI: the Code Editor
  *            shows a blank label for an image URL on another site
+ *    2.4.0 - Paraguay collection 2.0; the Paraguay disclaimer comes from the platform
  * 
  */
 
@@ -95,7 +96,7 @@ var App = {
 
     options: {
 
-        version: '2.3.2',
+        version: '2.4.0',
 
         logo: {
             image: Logos.fire

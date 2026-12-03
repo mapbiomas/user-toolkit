@@ -1,6 +1,6 @@
 {
  "toolkit": "fire",
- "version": "2.3.2",
+ "version": "2.4.0",
  "regions": {
   "mapbiomas-argentina": {
    "collections": {
@@ -315,6 +315,16 @@
   },
   "mapbiomas-paraguay": {
    "collections": {
+    "collection-2.0": [
+     "annual_burned",
+     "annual_burned_coverage",
+     "monthly_burned",
+     "annual_burned_scar_size_range",
+     "accumulated_burned",
+     "accumulated_burned_coverage",
+     "fire_frequency",
+     "year_last_fire"
+    ],
     "collection-1.0": [
      "annual_burned",
      "annual_burned_coverage",
@@ -325,27 +335,27 @@
     ]
    },
    "flow": {
-    "collection": "collection-1.0",
+    "collection": "collection-2.0",
     "tables": 10,
     "table": "Ecorregiones Dinerstein (DINERTTEIN, 1995)",
     "dataType": "annual_burned",
-    "layer": "Feature A 2024",
+    "layer": "Feature A 2025",
     "mapLayers": [
-     "Feature A 2024"
+     "Feature A 2025"
     ],
     "exports": [
      {
       "kind": "image.toDrive",
-      "description": "mapbiomas_paraguay-collection_1_0-annual_burned-feature_a-2024",
-      "fileNamePrefix": "mapbiomas_paraguay-collection_1_0-annual_burned-feature_a-2024",
+      "description": "mapbiomas_paraguay-collection_2_0-annual_burned-feature_a-2025",
+      "fileNamePrefix": "mapbiomas_paraguay-collection_2_0-annual_burned-feature_a-2025",
       "folder": "MAPBIOMAS-EXPORT",
       "scale": 30,
       "fileFormat": "GeoTIFF"
      },
      {
       "kind": "table.toDrive",
-      "description": "mapbiomas_paraguay-collection_1_0-annual_burned-feature_a-area",
-      "fileNamePrefix": "mapbiomas_paraguay-collection_1_0-annual_burned-feature_a-area",
+      "description": "mapbiomas_paraguay-collection_2_0-annual_burned-feature_a-area",
+      "fileNamePrefix": "mapbiomas_paraguay-collection_2_0-annual_burned-feature_a-area",
       "folder": "MAPBIOMAS-EXPORT",
       "fileFormat": "CSV"
      }
