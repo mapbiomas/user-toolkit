@@ -1521,6 +1521,9 @@ var collections = {
                 'fire_frequency': 'projects/mapbiomas-public/assets/colombia/fire/collection1/mapbiomas_colombia_fire_collection1_frequency_burned_v1',
                 'year_last_fire': 'projects/mapbiomas-public/assets/colombia/fire/collection1/mapbiomas_colombia_fire_collection1_year_last_fire_v1',
             },
+            'mod100': [
+                'annual_burned_coverage',
+            ],
             'periods': {
                 'annual_burned': [
                     '2000', '2001', '2002', '2003',

@@ -73,6 +73,7 @@
  *    2.3.2 - The logo comes from core/v1/logos.js as a data URI: the Code Editor
  *            shows a blank label for an image URL on another site
  *    2.4.0 - Paraguay collection 2.0; the Paraguay disclaimer comes from the platform
+ *            Colombia collection 1.0 annual burned coverage reads 100 + class as the class
  * 
  */
 
@@ -469,7 +470,9 @@ var App = {
     
                           datas.forEach(function(key){
 
-                            var mod_100_exception = [''];
+                            // mod100: the coverage products a collection stores as 100 + class
+                            // (Colombia collection 1.0's annual burned coverage)
+                            var mod_100_exception = App.options.collections[regionName][collectioName].mod100 || [];
                             var div_100_exception = ['monthly_burned_coverage','fire_frequency_coverage'];
                             
                             if (mod_100_exception.indexOf(key) !== -1){
