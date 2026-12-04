@@ -74,6 +74,9 @@
  *            shows a blank label for an image URL on another site
  *    2.4.0 - Paraguay collection 2.0; the Paraguay disclaimer comes from the platform
  *            Colombia collection 1.0 annual burned coverage reads 100 + class as the class
+ *    2.4.1 - The area CSV names each class: land cover classes from data/legends.js,
+ *            months, fire counts, years and severity levels; it used to say
+ *            "N observations" for every data type
  * 
  */
 
@@ -90,14 +93,78 @@ var Territories = require('users/mapbiomas/user-toolkit:data/territories.js');
 var Downloads = require('users/mapbiomas/user-toolkit:data/downloads.js');
 var Collections = require('users/mapbiomas/user-toolkit:data/collections-fire.js');
 var Disclaimers = require('users/mapbiomas/user-toolkit:data/disclaimers.js');
+var Legends = require('users/mapbiomas/user-toolkit:data/legends.js');
 var Panel = require('users/mapbiomas/user-toolkit:core/v1/panel.js');
 var Exports = require('users/mapbiomas/user-toolkit:core/v1/export.js');
+
+/**
+ * The class names the area CSV writes, as `{value: name}`, for one data type of
+ * one region. The land cover classes come from data/legends.js; the other names
+ * follow the labels of the legend files in legend-colors/fire. Scar size classes
+ * have different ranges in each country, so the CSV keeps their number.
+ *
+ * @param {string} dataType
+ * @param {string} region
+ * @returns {Object|null} null when the value is written as it is
+ */
+var classNamesOf = function (dataType, region) {
+
+    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+        'August', 'September', 'October', 'November', 'December'];
+
+    var severity = ['Very low', 'Low', 'Moderate', 'High', 'Very high', 'Extreme'];
+
+    var names = {};
+    var n;
+
+    var counted = function (label, plural) {
+        for (n = 0; n <= 100; n++) {
+            names[String(n)] = n + ' ' + (n === 1 ? label : plural);
+        }
+    };
+
+    switch (dataType) {
+        case 'annual_burned_coverage':
+        case 'accumulated_burned_coverage':
+            return Legends.namesOf(region);
+        case 'annual_burned':
+        case 'fire_monitor':
+            return {'1': 'Burned area'};
+        case 'accumulated_burned':
+            return {'1': 'Burned at least once in the period'};
+        case 'monthly_burned':
+        case 'monthly_burned_coverage':
+            months.forEach(function (month, i) { names[String(i + 1)] = month; });
+            return names;
+        case 'fire_frequency':
+        case 'fire_frequency_coverage':
+            for (n = 1; n <= 100; n++) {
+                names[String(n)] = 'Burned ' + n + (n === 1 ? ' time' : ' times');
+            }
+            return names;
+        case 'time_after_fire':
+        case 'interval_since_fire':
+            counted('year', 'years');
+            return names;
+        case 'severity':
+            severity.forEach(function (level, i) { names[String(i + 1)] = level; });
+            return names;
+        case 'annual_burned_scar_size_range':
+            for (n = 1; n <= 20; n++) {
+                names[String(n)] = 'Scar size class ' + n;
+            }
+            return names;
+        default:
+            // year_last_fire: the value is the year
+            return null;
+    }
+};
 
 var App = {
 
     options: {
 
-        version: '2.4.0',
+        version: '2.4.1',
 
         logo: {
             image: Logos.fire
@@ -202,60 +269,6 @@ var App = {
 
         bufferDistance: 0,
 
-        className: {
-            1: "Forest",
-            2: "Natural Forest",
-            3: "Forest Formation",
-            4: "Savanna Formation",
-            5: "Magrove",
-            6: "Áreas Naturales Inundables - Leñosas (Bosque Inundable)",
-            9: "Forest Plantation",
-            10: "Non Forest Natural Formation",
-            11: "Wetland",
-            12: "Grassland (Pastizal, Formación Herbácea)",
-            13: "Other Non Forest Natural Formation",
-            14: "Farming",
-            15: "Pasture",
-            18: "Agriculture",
-            19: "Temporary Crops (Herbaceas - Agricultura)",
-            20: "Sugar Cane",
-            21: "Mosaic of Agriculture and Pasture",
-            22: "Non vegetated area",
-            23: "Beach and Dune",
-            24: "Urban Infrastructure",
-            25: "Other Non Vegetated Area",
-            26: "Water",
-            27: "Non Observed",
-            29: "Rocky outcrop",
-            30: "Mining",
-            31: "Aquaculture",
-            32: "Salt flat",
-            33: "River, Lake and Ocean",
-            34: "Glacier",
-            35: "Oil Palm",
-            36: "Perennial Crops",
-            37: "Artificial Water Body",
-            38: "Water Reservoirs",
-            39: "Soy Beans",
-            40: "Rice",
-            41: "Mosaic of Crops",
-            42: "Pastizal abierto", // Only for Chaco
-            43: "Pastizal cerrado", // Only for Chaco
-            44: "Pastizal disperso", // Only for Chaco
-            45: "Leñosas dispersas", // Only for Chaco
-            46: 'Coffe',
-            47: 'Citrus',
-            48: 'Other Perennial Crops',
-            49: 'Wooded Sandbank Vegetation',
-            50: 'Herbaceous Sandbank Vegetation',
-            57: 'Cultivo Simples', // Only for Chaco
-            58: 'Cultivo Múltiple', // Only for Chaco
-            62: "Cotton",
-            63: "Steppe",
-            69: "Coral",
-            0: "Non Observed",
-
-        },
     },
 
     init: function () {
@@ -800,6 +813,8 @@ var App = {
 
             var geometry = App.options.activeFeature.geometry().bounds();
 
+            var names = classNamesOf(App.options.dataType, regionName);
+
             var areas = bandIds.map(
                 function (band) {
 
@@ -816,11 +831,14 @@ var App = {
 
                     area = ee.FeatureCollection(area).map(
                         function (feature) {
-                            
-                            var className = ee.String(feature.get('class')).cat(' observations');
-                            feature = feature.set('class_name', className).set('band', band);
 
-                            return feature;
+                            var value = ee.Number(feature.get('class')).int().format('%d');
+
+                            var name = names ?
+                                ee.Dictionary(names).get(value, value) :
+                                value;
+
+                            return feature.set('class_name', name).set('band', band);
                         }
                     );
 
