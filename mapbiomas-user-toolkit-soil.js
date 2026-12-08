@@ -46,6 +46,9 @@
  *    2.1.3 - The logo comes from core/v1/logos.js as a data URI: the Code Editor
  *            shows a blank label for an image URL on another site
  *    2.1.4 - Collection 3 stoniness reads v2, the version the pipeline publishes
+ *    2.2.0 - Collection 4 (beta): carbon 1985-2025 crossed with land cover collection 11,
+ *            particle size, texture and stoniness; the informational note comes from
+ *            data/disclaimers.js, the same note the platform shows
  * 
  */
 
@@ -205,6 +208,7 @@ var Territory = require('users/mapbiomas/user-toolkit:core/v1/territory.js');
 var Territories = require('users/mapbiomas/user-toolkit:data/territories.js');
 var Downloads = require('users/mapbiomas/user-toolkit:data/downloads.js');
 var Collections = require('users/mapbiomas/user-toolkit:data/collections-soil.js');
+var Disclaimers = require('users/mapbiomas/user-toolkit:data/disclaimers.js');
 var Panel = require('users/mapbiomas/user-toolkit:core/v1/panel.js');
 var Exports = require('users/mapbiomas/user-toolkit:core/v1/export.js');
 
@@ -212,7 +216,7 @@ var App = {
 
     options: {
 
-        version: '2.1.4',
+        version: '2.2.0',
 
         logo: {
             image: Logos.solo
@@ -223,6 +227,10 @@ var App = {
         ]),
 
         collections: Collections.pick([
+            'mapbiomas-brazil'
+        ]),
+
+        disclaimers: Disclaimers.pick('soil', [
             'mapbiomas-brazil'
         ]),
 
@@ -402,6 +410,31 @@ var App = {
           return resultado;
         },
     
+    /**
+     * The widgets of one note from data/disclaimers.js: a heading in bold, and
+     * each paragraph as a label, or through formatLabelWithLinks when it has links.
+     */
+    disclaimerWidgets: function (note) {
+        return note.paragraphs.map(function (paragraph) {
+            var links = {};
+            var text = paragraph.parts.map(function (part) {
+                if (typeof part === 'string') {
+                    return part;
+                }
+                links[part.text] = part.url;
+                return '**' + part.text + '**';
+            }).join('');
+
+            if (Object.keys(links).length > 0) {
+                return App.formatLabelWithLinks(text, links);
+            }
+
+            return ui.Label(text, paragraph.heading ?
+                {'margin': '8px 0px 4px 0px', 'fontWeight': 'bold'} :
+                {'margin': '2px 0px'});
+        });
+    },
+
     formatLabelWithLinks: function(text, links, maxChars) {
       maxChars = maxChars || 60;  // ajuste conforme largura desejada
     
@@ -870,252 +903,20 @@ var App = {
         },
         
         showDisclaimer: function () {
-            var labelDisclaimer = {"Brasil": [
-                  // ----------------------------------------------------------
-                  // PORTUGUÊS
-                  // ----------------------------------------------------------
-                  ui.Label('MAPBIOMAS SOLO - NOTA INFORMATIVA - PORTUGUÊS'),
-                  ui.Label(''),
-              
-                  ui.Label('MapBiomas Solo — Mapas anuais do estoque de carbono orgânico do solo'),
-                  ui.Label('Mapas estáticos de granulometria (argila, silte e areia), textura e pedregosidade do solo'),
-                  ui.Label(''),
-              
-                  ui.Label('A Coleção 3 do MapBiomas Solo apresenta mapas anuais do estoque de carbono orgânico do solo na camada de 0–30 cm no Brasil, cobrindo 1985–2024 (versão beta).'),
-                  ui.Label('Os cruzamentos com dados anuais de cobertura e uso da terra foram realizados utilizando a Coleção 10 do MapBiomas.'),
-                  ui.Label(''),
-              
-                  ui.Label('Além dos mapas anuais de carbono orgânico, a Coleção 3 disponibiliza um conjunto ampliado de produtos estáticos, incluindo:'),
-                  ui.Label('• Mapas de granulometria (areia, silte e argila) com resolução vertical de 10 cm, abrangendo 0–100 cm (dez camadas);'),
-                  ui.Label('• Mapas de textura do solo em três níveis (classe, subgrupamento e grupamento textural), para seis intervalos integrados de profundidade (0–10, 0–20, 0–30, 20–40, 30–60 e 60–100 cm);'),
-                  ui.Label('• Mapas de pedregosidade do solo, expressa como distância vertical (cm) até dois limites pedológicos funcionais: pedregosidade dominante (50%) e pedregosidade extrema (90%).'),
-                  ui.Label(''),
-              
-                  ui.Label('Todos os produtos foram desenvolvidos com dados de amostras de solo do Repositório Brasileiro de Dados de Solo (SoilData):'),
-                  App.formatLabelWithLinks(
-                      '**soildata.mapbiomas.org**',
-                      {'soildata.mapbiomas.org': 'https://soildata.mapbiomas.org'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('Atenção: Os mapas foram desenvolvidos com rigor técnico-científico, após curadoria, padronização e harmonização das amostras, integrando informações ambientais e técnicas avançadas de modelagem espaço-temporal.'),
-                  ui.Label('No entanto, podem apresentar limitações devido à baixa densidade espacial e temporal das amostras de solo utilizadas no treinamento dos modelos.'),
-                  ui.Label('Para mais detalhes sobre os métodos utilizados, consulte a descrição metodológica e o ATBD em:'),
-                  App.formatLabelWithLinks(
-                      '**brasil.mapbiomas.org/metodo-mapbiomas-solo/**',
-                      {'brasil.mapbiomas.org/metodo-mapbiomas-solo/': 'https://brasil.mapbiomas.org/metodo-mapbiomas-solo/'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('Caso deseje contribuir com sugestões, críticas ou ideias, entre em contato conosco pelo e-mail:'),
-                  App.formatLabelWithLinks(
-                      '**contato@mapbiomas.org**',
-                      {'contato@mapbiomas.org': 'mailto:contato@mapbiomas.org'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('Os dados do MapBiomas são públicos, abertos e gratuitos sob licença CC-BY. Referencie conforme o formato abaixo:'),
-                  ui.Label(''),
-              
-                  ui.Label('"MapBiomas. Série de Mapas Anuais do Estoque de Carbono Orgânico do Solo do Brasil 0–30 cm (1985–2024) – MapBiomas Solo Coleção 3 (beta), acessado em [data], link:"'),
-                  App.formatLabelWithLinks(
-                      '**https://doi.org/10.58053/MapBiomas/2LUSVQ**',
-                      {'https://doi.org/10.58053/MapBiomas/2LUSVQ': 'https://doi.org/10.58053/MapBiomas/2LUSVQ'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('"MapBiomas. Mapas de Granulometria e Textura do Solo do Brasil 0–100 cm – MapBiomas Solo Coleção 3 (beta), acessado em [data], link:"'),
-                  App.formatLabelWithLinks(
-                      '**https://doi.org/10.58053/MapBiomas/9ORUPF**',
-                      {'https://doi.org/10.58053/MapBiomas/9ORUPF': 'https://doi.org/10.58053/MapBiomas/9ORUPF'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('"MapBiomas. Mapas de Pedregosidade do Solo do Brasil – MapBiomas Solo Coleção 3 (beta), acessado em [data], link:"'),
-                  App.formatLabelWithLinks(
-                      '**https://doi.org/10.58053/MapBiomas/1JGPIU**',
-                      {'https://doi.org/10.58053/MapBiomas/1JGPIU': 'https://doi.org/10.58053/MapBiomas/1JGPIU'}
-                  ),
-                  ui.Label(''),
-              
-                  // ----------------------------------------------------------
-                  // INGLÊS
-                  // ----------------------------------------------------------
-                  ui.Label('MAPBIOMAS SOIL - INFORMATION NOTE - ENGLISH'),
-                  ui.Label(''),
-              
-                  ui.Label('MapBiomas Soil Collection 3 presents annual maps of soil organic carbon stocks in the 0–30 cm layer across Brazil (1985–2024, beta version).'),
-                  ui.Label('Cross-analysis with annual land cover and land use data was performed using MapBiomas Collection 10.'),
-                  ui.Label(''),
-              
-                  ui.Label('Collection 3 also provides an expanded set of static products, including:'),
-                  ui.Label('• Soil granulometry maps (sand, silt, clay) with 10-cm vertical resolution across 0–100 cm (ten layers);'),
-                  ui.Label('• Soil texture maps at three levels (class, subgroup, group) for six integrated depth intervals (0–10, 0–20, 0–30, 20–40, 30–60, 60–100 cm);'),
-                  ui.Label('• Soil stoniness maps, expressed as vertical distance (cm) to dominant (50%) and extreme (90%) pedological thresholds.'),
-                  ui.Label(''),
-              
-                  ui.Label('All products were developed using soil sample data from the Brazilian Soil Data Repository (SoilData):'),
-                  App.formatLabelWithLinks(
-                      '**soildata.mapbiomas.org**',
-                      {'soildata.mapbiomas.org': 'https://soildata.mapbiomas.org'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('Attention: The maps were produced with technical and scientific rigor, including curation, standardization, harmonization, environmental covariates and advanced spatio-temporal modeling.'),
-                  ui.Label('Limitations remain due to the low spatial and temporal density of soil samples used to train the models.'),
-                  ui.Label('For methodological details and the ATBD, consult:'),
-                  App.formatLabelWithLinks(
-                      '**brasil.mapbiomas.org/en/metodo-mapbiomas-solo/**',
-                      {'brasil.mapbiomas.org/en/metodo-mapbiomas-solo/': 'https://brasil.mapbiomas.org/en/metodo-mapbiomas-solo/'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('For suggestions, criticisms or ideas, contact us at:'),
-                  App.formatLabelWithLinks(
-                      '**contato@mapbiomas.org**',
-                      {'contato@mapbiomas.org': 'mailto:contato@mapbiomas.org'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('MapBiomas data is public, open and free (CC-BY). Please reference as follows:'),
-                  ui.Label(''),
-              
-                  ui.Label('"MapBiomas. Annual Series of Maps of Soil Organic Carbon Stock in Brazil 0–30 cm (1985–2024) – MapBiomas Soil Collection 3 (beta), accessed on [date], link:"'),
-                  App.formatLabelWithLinks(
-                      '**https://doi.org/10.58053/MapBiomas/2LUSVQ**',
-                      {'https://doi.org/10.58053/MapBiomas/2LUSVQ': 'https://doi.org/10.58053/MapBiomas/2LUSVQ'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('"MapBiomas. Soil Particle Size and Texture Maps for Brazil 0–100 cm – MapBiomas Soil Collection 3 (beta), accessed on [date], link:"'),
-                  App.formatLabelWithLinks(
-                      '**https://doi.org/10.58053/MapBiomas/9ORUPF**',
-                      {'https://doi.org/10.58053/MapBiomas/9ORUPF': 'https://doi.org/10.58053/MapBiomas/9ORUPF'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('"MapBiomas. Soil Stoniness Maps for Brazil – MapBiomas Soil Collection 3 (beta), accessed on [date], link:"'),
-                  App.formatLabelWithLinks(
-                      '**https://doi.org/10.58053/MapBiomas/1JGPIU**',
-                      {'https://doi.org/10.58053/MapBiomas/1JGPIU': 'https://doi.org/10.58053/MapBiomas/1JGPIU'}
-                  ),
-                  ui.Label(''),
-              
-                  // ----------------------------------------------------------
-                  // ESPAÑOL
-                  // ----------------------------------------------------------
-                  ui.Label('MAPBIOMAS SUELO - NOTA INFORMATIVA - ESPAÑOL'),
-                  ui.Label(''),
-              
-                  ui.Label('La Colección 3 de MapBiomas Suelo presenta mapas anuales del stock de carbono orgánico del suelo en la capa de 0–30 cm en Brasil (1985–2024, versión beta).'),
-                  ui.Label('Los cruces con los datos anuales de cobertura y uso de la tierra se realizaron utilizando la Colección 10 de MapBiomas.'),
-                  ui.Label(''),
-              
-                  ui.Label('Además de los mapas anuales, la Colección 3 ofrece un conjunto ampliado de productos estáticos, incluyendo:'),
-                  ui.Label('• Mapas de granulometría (arena, limo, arcilla) con resolución vertical de 10 cm entre 0 y 100 cm (diez capas);'),
-                  ui.Label('• Mapas de textura del suelo en tres niveles (clase, subagrupamiento, agrupamiento) para seis intervalos integrados de profundidad (0–10, 0–20, 0–30, 20–40, 30–60, 60–100 cm);'),
-                  ui.Label('• Mapas de pedregosidad del suelo, expresados como distancia vertical (cm) hasta límites pedológicos dominantes (50%) y extremos (90%).'),
-                  ui.Label(''),
-              
-                  ui.Label('Todos los productos fueron desarrollados con datos del Repositorio Brasileño de Datos de Suelo (SoilData):'),
-                  App.formatLabelWithLinks(
-                      '**soildata.mapbiomas.org**',
-                      {'soildata.mapbiomas.org': 'https://soildata.mapbiomas.org'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('Atención: Los mapas se desarrollaron con rigor técnico-científico, incluyendo curaduría, estandarización, armonización y modelado espacio-temporal avanzado.'),
-                  ui.Label('Sin embargo, pueden presentar limitaciones debido a la baja densidad espacial y temporal de las muestras de suelo usadas en el entrenamiento.'),
-                  ui.Label('Para más detalles sobre los métodos utilizados, consulte:'),
-                  App.formatLabelWithLinks(
-                      '**brasil.mapbiomas.org/es/metodo-mapbiomas-solo/**',
-                      {'brasil.mapbiomas.org/es/metodo-mapbiomas-solo/': 'https://brasil.mapbiomas.org/es/metodo-mapbiomas-solo/'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('Si desea contribuir con sugerencias, críticas o ideas, escríbanos a:'),
-                  App.formatLabelWithLinks(
-                      '**contato@mapbiomas.org**',
-                      {'contato@mapbiomas.org': 'mailto:contato@mapbiomas.org'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('Los datos de MapBiomas son públicos, abiertos y gratuitos bajo licencia CC-BY. Cite según el formato siguiente:'),
-                  ui.Label(''),
-              
-                  ui.Label('"MapBiomas. Serie de Mapas Anuales del Stock de Carbono Orgánico del Suelo de Brasil 0–30 cm (1985–2024) – MapBiomas Suelo Colección 3 (beta), accedido en [fecha], link:"'),
-                  App.formatLabelWithLinks(
-                      '**https://doi.org/10.58053/MapBiomas/2LUSVQ**',
-                      {'https://doi.org/10.58053/MapBiomas/2LUSVQ': 'https://doi.org/10.58053/MapBiomas/2LUSVQ'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('"MapBiomas. Mapas de Granulometría y Textura del Suelo de Brasil 0–100 cm – MapBiomas Suelo Colección 3 (beta), accedido en [fecha], link:"'),
-                  App.formatLabelWithLinks(
-                      '**https://doi.org/10.58053/MapBiomas/9ORUPF**',
-                      {'https://doi.org/10.58053/MapBiomas/9ORUPF': 'https://doi.org/10.58053/MapBiomas/9ORUPF'}
-                  ),
-                  ui.Label(''),
-              
-                  ui.Label('"MapBiomas. Mapas de Pedregosidad del Suelo de Brasil – MapBiomas Suelo Colección 3 (beta), accedido en [fecha], link:"'),
-                  App.formatLabelWithLinks(
-                      '**https://doi.org/10.58053/MapBiomas/1JGPIU**',
-                      {'https://doi.org/10.58053/MapBiomas/1JGPIU': 'https://doi.org/10.58053/MapBiomas/1JGPIU'}
-                  )
-              ]
-          
+            var notes = App.options.disclaimers;
 
-            };
-        
-            var brasil_painel = ui.Panel({
-                'widgets': labelDisclaimer['Brasil'],
-                'layout': ui.Panel.Layout.flow('vertical'),
-                'style': {},
-            });
-        
+            if (notes.length === 0) {
+                return;
+            }
+
             App.ui.form.panelDisclaimer.widgets().reset([]);
-        
+
             var panelDisclaimerText = ui.Panel({
-                'widgets': labelDisclaimer['Brasil'],
+                'widgets': App.disclaimerWidgets(notes[0]),
                 'layout': ui.Panel.Layout.flow('vertical'),
                 'style': {'stretch': 'both'},
             });
-        
-            var panelButtonsChoiceCollections = ui.Panel({'layout': ui.Panel.Layout.flow('horizontal')});
-  
-            var button_close = ui.Button({
-                // "label": '',
-                "onClick": function () {
-                    Map.remove(App.ui.form.panelDisclaimer);
-                    App.ui.form.buttonDisclaimerShow.setDisabled(false);
-                },
-                "disabled": false,
-                "style": {
-                  // 'margin':'0px'
-                    // 'stretch': 'horizontal'
-                },
-                // "imageUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAABhElEQVR4nO3WXUvCUBgHcME+zqQuNpUItL0QQVg3o7K7ootCgiToE9RFfTy7UUFlvTiVujl7wQv3jzNFK/fWdoY3HniuNvbb/5xn48lk1muVC6XSBpGLOSLxcqKSizn6rEiooQhbhiS0DSkPNiW0jd38ZmhStuisRKEFVc36wkThOeborIjCc/6wVCinBkuFcizYPD4IB/a22cL27RXwrmP8/Oj7YLt+jUnjBVb1iBG8vwOn2QZGX8DwE+Onh2X0rgb0dfceinslJ3ESW+cncDrdBf4jOU2Kj8H0Wn8A+/6G7RlbHnhUNBHshUMfRUITw3Nce52CtPRRKMoEdre3P1zAf848Fdj+daZDONpbZJzEhb0aKajb2fxA6v7dGxUn/4XNiginp81Q3f1ZLDfcKZxOz72HvoR5KDFKXLuA09UCu5cmnzQasC7P2J6xWRFDO9dQiul9TkbMIoHwqgYBpDb65JuBo8982BOFFjtUaIUOe/PkqpqlW5N4vFV4LjTpemVSXt/VnnbeFSNe/AAAAABJRU5ErkJggg=="
-                "imageUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAzElEQVR4nO3WwQqCQBCA4f9YEqx1td7JS+/UzffxEuShbOkVehVD2AVZdLF2WskcGBAH+dhhWAeW+MfIgKNwZmPgHGiEM38H1sApMPUncEF4FD8Nb4HE850CVtJwCtyBCtgMoDegBNaSsAKu5r2LW7StXZyaSKtVB7C4DxWDMVBt6mfTfvucfHuqVeeUQyeNAlcx4NRpdR2j1apnkPoGThRWnun14cHwAXh6Wmrxh7nhxOA29iOuzN2sfhLRYD3VItDEXn2yqZa9JeYVL4hCueRYbYOeAAAAAElFTkSuQmCC"
-            });
-            panelButtonsChoiceCollections.add(button_close);
-        
-            [
-                ['MapBiomas Solo Brasil', 'Brasil'],
-                // ['MapBiomas Soil Indonesia', 'Indonesia']
-            ].forEach(function(list){
-                var button = ui.Button({
-                    "label": list[0],
-                    "onClick": function () {
-                        panelDisclaimerText.widgets().reset(labelDisclaimer[list[1]]);
-                    },
-                    "disabled": false,
-                    "style": {
-                        'stretch': 'horizontal'
-                    }
-                });
-                panelButtonsChoiceCollections.add(button);
-            });
-        
+
             var buttonDisclaimerOk = ui.Button({
                 "label": "Ok, I get it!",
                 "onClick": function () {
@@ -1127,13 +928,12 @@ var App = {
                     'stretch': 'horizontal'
                 }
             });
-        
-            App.ui.form.panelDisclaimer.add(panelButtonsChoiceCollections);
+
             App.ui.form.panelDisclaimer.add(panelDisclaimerText);
             App.ui.form.panelDisclaimer.add(buttonDisclaimerOk);
-        
+
             Map.add(App.ui.form.panelDisclaimer);
-        
+
             App.ui.form.buttonDisclaimerShow.setDisabled(true);
         },
 

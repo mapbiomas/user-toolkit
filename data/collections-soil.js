@@ -11,7 +11,7 @@
  *      Only assets with public read access belong here, since that is what a
  *      toolkit user can open.
  *
- *      Collections 2.1 and 3 are flagged `load: 'by-depth'`: the toolkit
+ *      Collections 2.1, 3 and 4 are flagged `load: 'by-depth'`: the toolkit
  *      flattens and renames their bands (App.loadAsset in the script).
  *
  *      build_patches.py in the private `mapbiomas-pipeline` repository doesn't
@@ -202,6 +202,36 @@ var collections = {
                 'stoniness': ['50vol','90vol'],
             },
             'coverage_reference':ee.Image('projects/mapbiomas-public/assets/brazil/lulc/collection10/mapbiomas_brazil_collection10_integration_v1').slice(0,-1),
+        },
+        'collection4-beta': {
+            'load': 'by-depth',
+            'assets': {
+                'soc_t_ha_000_030cm':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_carbon_v1',
+                'granulometry_clay_percent':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_psd_clay_fraction_v1',
+                'granulometry_sand_percent':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_psd_sand_fraction_v1',
+                'granulometry_silt_percent':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_psd_silt_fraction_v1',
+                'textural_classes':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_psd_textural_class_v1',
+                'textural_subgroups':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_psd_textural_subgroup_v1',
+                'textural_groups':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_psd_textural_group_v1',
+                'stoniness':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_psd_stoniness_v1',
+            },
+            'periods': {
+                'soc_t_ha_000_030cm': [
+                  '1985','1986','1987','1988','1989','1990','1991','1992','1993','1994',
+                  '1995','1996','1997','1998','1999','2000','2001','2002','2003','2004',
+                  '2005','2006','2007','2008','2009','2010','2011','2012','2013','2014',
+                  '2015','2016','2017','2018','2019','2020','2021','2022','2023','2024',
+                  '2025'
+                ],
+                'granulometry_clay_percent': ['000_010cm', '010_020cm', '020_030cm', '030_040cm', '040_050cm', '050_060cm', '060_070cm', '070_080cm', '080_090cm', '090_100cm'],
+                'granulometry_sand_percent': ['000_010cm', '010_020cm', '020_030cm', '030_040cm', '040_050cm', '050_060cm', '060_070cm', '070_080cm', '080_090cm', '090_100cm'],
+                'granulometry_silt_percent': ['000_010cm', '010_020cm', '020_030cm', '030_040cm', '040_050cm', '050_060cm', '060_070cm', '070_080cm', '080_090cm', '090_100cm'],
+                'textural_classes': ['000_010cm','000_020cm','000_030cm','020_040cm','030_060cm','060_100cm'],
+                'textural_subgroups': ['000_010cm','000_020cm','000_030cm','020_040cm','030_060cm','060_100cm'],
+                'textural_groups': ['000_010cm','000_020cm','000_030cm','020_040cm','030_060cm','060_100cm'],
+                'stoniness': ['50vol','90vol'],
+            },
+            'coverage_reference':ee.Image('projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3'),
         },
     },
 };

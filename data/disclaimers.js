@@ -900,6 +900,132 @@ var notes = {
                 }
             ]
         }
+    },
+    "soil": {
+        "mapbiomas-brazil": {
+            "label": "MapBiomas Solo Brasil",
+            "language": "pt-BR",
+            "source": "platform",
+            "paragraphs": [
+                {
+                    "heading": false,
+                    "parts": [
+                        "NOTA INFORMATIVA - SOLO"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Atualizado em: 12/2025"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "A Coleção 3 do MapBiomas Solo apresenta mapas anuais do estoque de carbono orgânico do solo na profundidade de 0–30 cm no Brasil, cobrindo o período de 1985 a 2024 (versão beta). Os cruzamentos com os dados anuais de cobertura e uso da terra foram realizados utilizando a Coleção 10 do MapBiomas."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Além dos mapas anuais de carbono orgânico, a Coleção 3 disponibiliza um conjunto ampliado de produtos estáticos, incluindo:"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Mapas de granulometria do solo (teores de areia, silte e argila) com resolução vertical de 10 cm, cobrindo a profundidade de 0 a 100 cm, totalizando dez camadas;"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Mapas de textura do solo em três níveis (classe, subgrupamento e grupamento textural), gerados para seis intervalos integrados de profundidade (0–10, 0–20, 0–30, 20–40, 30–60 e 60–100 cm);"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Mapas de pedregosidade do solo, expressos como distância vertical (cm) até dois limites pedológicos funcionais: pedregosidade dominante (50% do volume de fragmentos grossos); e pedregosidade extrema (90% do volume de fragmentos grossos)."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Todos os produtos foram desenvolvidos utilizando dados de amostras de solo publicadas no Repositório Brasileiro de Dados de Solo (SoilData, ",
+                        {
+                            "text": "https://soildata.mapbiomas.org/",
+                            "url": "https://soildata.mapbiomas.org/"
+                        },
+                        ")."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Atenção: Os mapas foram desenvolvidos com rigor técnico-científico, utilizando os melhores dados de amostras de solo disponíveis, após processo de curadoria, padronização e harmonização, combinados com informações ambientais e técnicas avançadas de modelagem espaço-temporal do solo. No entanto, esses produtos ainda apresentam limitações, principalmente devido à baixa densidade espacial e temporal das amostras de solo para treinamento dos modelos. Para mais detalhes sobre os métodos utilizados, consulte a descrição metodológica e o ATBD no site do MapBiomas (",
+                        {
+                            "text": "https://brasil.mapbiomas.org/iniciativas-e-produtos/solo/",
+                            "url": "https://brasil.mapbiomas.org/iniciativas-e-produtos/solo/"
+                        },
+                        ")."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Caso deseje contribuir com sugestões, críticas ou ideias para melhorar este trabalho, entre em contato conosco pelo e-mail ",
+                        {
+                            "text": "contato@mapbiomas.org",
+                            "url": "mailto:contato@mapbiomas.org"
+                        },
+                        "."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Os dados do MapBiomas são públicos, abertos e gratuitos sob licença CC-BY e mediante a referência da fonte observando o seguinte formato:"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "“MapBiomas. Série de Mapas Anuais do Estoque de Carbono Orgânico do Solo do Brasil 0-30 cm (1985-2024) – MapBiomas Solo Coleção 3 (beta), acessado em [data], ",
+                        {
+                            "text": "https://doi.org/10.58053/MapBiomas/2LUSVQ.”",
+                            "url": "https://doi.org/10.58053/MapBiomas/2LUSVQ.”"
+                        }
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "“MapBiomas. Mapas de Granulometria e Textura do Solo do Brasil 0-100 cm – MapBiomas Solo Coleção 3 (beta), acessado em [data], ",
+                        {
+                            "text": "https://doi.org/10.58053/MapBiomas/9ORUPF.”",
+                            "url": "https://doi.org/10.58053/MapBiomas/9ORUPF.”"
+                        }
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "“MapBiomas. Mapas de Pedregosidade do Solo do Brasil – MapBiomas Solo Coleção 3 (beta), acessado em [data], ",
+                        {
+                            "text": "https://doi.org/10.58053/MapBiomas/1JGPIU.”",
+                            "url": "https://doi.org/10.58053/MapBiomas/1JGPIU.”"
+                        }
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Nota. Observa-se um artefato nos dados de estoque de carbono orgânico do solo entre os anos de 2021 e 2022, resultando em uma queda artificial na série temporal. O problema tem origem na configuração dos dados de treinamento de solos orgânicos do litoral e já foi mapeado para correção. Recomenda-se cautela na interpretação de tendências no final da série da Coleção 3."
+                    ]
+                }
+            ]
+        }
     }
 };
 
