@@ -903,56 +903,56 @@ var notes = {
     },
     "soil": {
         "mapbiomas-brazil": {
-            "label": "MapBiomas Solo Brasil",
-            "language": "pt-BR",
+            "label": "MapBiomas Soil Brazil",
+            "language": "en-US",
             "source": "platform",
             "paragraphs": [
                 {
                     "heading": false,
                     "parts": [
-                        "NOTA INFORMATIVA - SOLO"
+                        "INFORMATIONAL NOTE - SOIL"
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "Atualizado em: 12/2025"
+                        "Updated on: 12/2026"
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "A Coleção 3 do MapBiomas Solo apresenta mapas anuais do estoque de carbono orgânico do solo na profundidade de 0–30 cm no Brasil, cobrindo o período de 1985 a 2024 (versão beta). Os cruzamentos com os dados anuais de cobertura e uso da terra foram realizados utilizando a Coleção 10 do MapBiomas."
+                        "MapBiomas Soil Collection 4 presents annual maps of soil organic carbon stock at 0–30 cm depth in Brazil, covering the period from 1985 to 2025 (beta version). Cross-referencing with annual land cover and land use data was performed using MapBiomas Collection 11."
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "Além dos mapas anuais de carbono orgânico, a Coleção 3 disponibiliza um conjunto ampliado de produtos estáticos, incluindo:"
+                        "In addition to annual organic carbon maps, Collection 4 provides an expanded set of static products, including:"
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "Mapas de granulometria do solo (teores de areia, silte e argila) com resolução vertical de 10 cm, cobrindo a profundidade de 0 a 100 cm, totalizando dez camadas;"
+                        "Soil particle size distribution maps (sand, silt, and clay content) with 10 cm vertical resolution, covering 0 to 100 cm depth, totaling ten layers;"
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "Mapas de textura do solo em três níveis (classe, subgrupamento e grupamento textural), gerados para seis intervalos integrados de profundidade (0–10, 0–20, 0–30, 20–40, 30–60 e 60–100 cm);"
+                        "Soil texture maps at three levels (class, subgroup, and textural group), generated for six integrated depth intervals (0–10, 0–20, 0–30, 20–40, 30–60, and 60–100 cm);"
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "Mapas de pedregosidade do solo, expressos como distância vertical (cm) até dois limites pedológicos funcionais: pedregosidade dominante (50% do volume de fragmentos grossos); e pedregosidade extrema (90% do volume de fragmentos grossos)."
+                        "Soil stoniness maps, expressed as vertical distance (cm) to two functional pedological limits: dominant stoniness (50% by volume of coarse fragments); and extreme stoniness (90% by volume of coarse fragments)."
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "Todos os produtos foram desenvolvidos utilizando dados de amostras de solo publicadas no Repositório Brasileiro de Dados de Solo (SoilData, ",
+                        "All products were developed using soil sample data published in the Brazilian Soil Data Repository (SoilData, ",
                         {
                             "text": "https://soildata.mapbiomas.org/",
                             "url": "https://soildata.mapbiomas.org/"
@@ -963,7 +963,7 @@ var notes = {
                 {
                     "heading": false,
                     "parts": [
-                        "Atenção: Os mapas foram desenvolvidos com rigor técnico-científico, utilizando os melhores dados de amostras de solo disponíveis, após processo de curadoria, padronização e harmonização, combinados com informações ambientais e técnicas avançadas de modelagem espaço-temporal do solo. No entanto, esses produtos ainda apresentam limitações, principalmente devido à baixa densidade espacial e temporal das amostras de solo para treinamento dos modelos. Para mais detalhes sobre os métodos utilizados, consulte a descrição metodológica e o ATBD no site do MapBiomas (",
+                        "Attention: The maps were developed with technical-scientific rigor, using the best available soil sample data, after a process of curation, standardization, and harmonization, combined with environmental information and advanced spatio-temporal soil modeling techniques. However, these products still have limitations, mainly due to the low spatial and temporal density of soil samples for model training. For more details on the methods used, consult the methodological description and the ATBD on the MapBiomas website (",
                         {
                             "text": "https://brasil.mapbiomas.org/iniciativas-e-produtos/solo/",
                             "url": "https://brasil.mapbiomas.org/iniciativas-e-produtos/solo/"
@@ -974,7 +974,7 @@ var notes = {
                 {
                     "heading": false,
                     "parts": [
-                        "Caso deseje contribuir com sugestões, críticas ou ideias para melhorar este trabalho, entre em contato conosco pelo e-mail ",
+                        "If you wish to contribute with suggestions, criticisms, or ideas to improve this work, please contact us by email ",
                         {
                             "text": "contato@mapbiomas.org",
                             "url": "mailto:contato@mapbiomas.org"
@@ -985,43 +985,40 @@ var notes = {
                 {
                     "heading": false,
                     "parts": [
-                        "Os dados do MapBiomas são públicos, abertos e gratuitos sob licença CC-BY e mediante a referência da fonte observando o seguinte formato:"
+                        "MapBiomas data is public, open, and free under a CC-BY license and by referencing the source in the following format:"
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "“MapBiomas. Série de Mapas Anuais do Estoque de Carbono Orgânico do Solo do Brasil 0-30 cm (1985-2024) – MapBiomas Solo Coleção 3 (beta), acessado em [data], ",
+                        "MapBiomas, 2026, \"Series of Annual Maps of Soil Organic Carbon Stock in Brazil 0-30 cm (1985-2025) – MapBiomas Soil Collection 4 (beta)\", ",
                         {
-                            "text": "https://doi.org/10.58053/MapBiomas/2LUSVQ.”",
-                            "url": "https://doi.org/10.58053/MapBiomas/2LUSVQ.”"
-                        }
+                            "text": "https://doi.org/10.58053/MapBiomas/SM8SCD",
+                            "url": "https://doi.org/10.58053/MapBiomas/SM8SCD"
+                        },
+                        ", MapBiomas Data, V1"
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "“MapBiomas. Mapas de Granulometria e Textura do Solo do Brasil 0-100 cm – MapBiomas Solo Coleção 3 (beta), acessado em [data], ",
+                        "MapBiomas, 2026, \"Soil Particle Size and Texture Maps for Brazil 0-100 cm – MapBiomas Soil Collection 4 (beta)\",",
                         {
-                            "text": "https://doi.org/10.58053/MapBiomas/9ORUPF.”",
-                            "url": "https://doi.org/10.58053/MapBiomas/9ORUPF.”"
-                        }
+                            "text": " https://doi.org/10.58053/MapBiomas/VO5EGY",
+                            "url": "https://doi.org/10.58053/MapBiomas/VO5EGY"
+                        },
+                        ", MapBiomas Data, V1"
                     ]
                 },
                 {
                     "heading": false,
                     "parts": [
-                        "“MapBiomas. Mapas de Pedregosidade do Solo do Brasil – MapBiomas Solo Coleção 3 (beta), acessado em [data], ",
+                        "MapBiomas, 2026, \"Soil Depth Maps to Stoniness Thresholds for Brazil 0-100 cm – MapBiomas Soil Collection 4 (beta)\",",
                         {
-                            "text": "https://doi.org/10.58053/MapBiomas/1JGPIU.”",
-                            "url": "https://doi.org/10.58053/MapBiomas/1JGPIU.”"
-                        }
-                    ]
-                },
-                {
-                    "heading": false,
-                    "parts": [
-                        "Nota. Observa-se um artefato nos dados de estoque de carbono orgânico do solo entre os anos de 2021 e 2022, resultando em uma queda artificial na série temporal. O problema tem origem na configuração dos dados de treinamento de solos orgânicos do litoral e já foi mapeado para correção. Recomenda-se cautela na interpretação de tendências no final da série da Coleção 3."
+                            "text": " https://doi.org/10.58053/MapBiomas/H13HQ0",
+                            "url": "https://doi.org/10.58053/MapBiomas/H13HQ0"
+                        },
+                        ", MapBiomas Data, V1"
                     ]
                 }
             ]
