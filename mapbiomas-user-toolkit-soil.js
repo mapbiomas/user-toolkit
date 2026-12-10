@@ -49,147 +49,75 @@
  *    2.2.0 - Collection 4 (beta): carbon 1985-2025 crossed with land cover collection 11,
  *            particle size, texture and stoniness; the informational note comes from
  *            data/disclaimers.js, the same note the platform shows
+ *    2.2.1 - The area CSV fills class_name and area_km2, empty since 2.0.3: carbon per
+ *            land cover class of the same year with its stock (soc_gt), texture per
+ *            class, particle size and stoniness with their mean per land cover class
+ *            (mean_value); computed at 30 m instead of 500 m
  * 
  */
 
 /**
  * @description
- *    calculate area for mapbiomas map
- * 
- * @author
- *    João Siqueira
- * @adaptation for carbon calculate
- *    Wallace Silva
- * 
+ *    The area CSV of soil. Each row is one class of one band, with the standard
+ *    columns `class, class_name, band, area_km2` plus one column of the soil value:
+ *
+ *    - carbon (soc_*): the class is the land cover of the same year, and `soc_gt`
+ *      is the carbon stock of that class in gigatonnes (t/ha × ha / 1e9);
+ *    - textural classes, subgroups and groups: the class is the product's own
+ *      code, and there's no extra column;
+ *    - particle size and stoniness, continuous: the class is the land cover of the
+ *      last year of the reference, and `mean_value` is the area-weighted mean of
+ *      the product in that class.
+ *
+ *    Until 2.2.0 this computed a column the export then dropped, so the CSV came
+ *    out with `class_name` and `area_km2` empty.
  */
 var Area = {
 
     /**
-     * Convert a complex obj to feature collection
-     * @param obj 
-     */
-    convert2table: function (obj) {
-
-        obj = ee.Dictionary(obj);
-
-        var classesAndAreas = ee.List(obj.get('groups'));
-
-        var tableRows = classesAndAreas.map(
-            function (classAndArea) {
-                classAndArea = ee.Dictionary(classAndArea);
-
-                var classId = classAndArea.get('class');
-                var area = classAndArea.get('sum');
-
-                var tableColumns = ee.Feature(null)
-                    .set('class', classId)
-                    .set('Área ha', area);
-
-                return tableColumns;
-            }
-        );
-
-        return ee.FeatureCollection(ee.List(tableRows));
-    },
- 
-    convert2table_adapt: function (obj) {
-
-        obj = ee.Dictionary(obj);
-
-        var classesAndAreas = ee.List(obj.get('groups'));
-
-        var tableRows = classesAndAreas.map(
-            function (classAndArea) {
-                classAndArea = ee.Dictionary(classAndArea);
-
-                var classId = classAndArea.getNumber('class');//.mod(100).int();
-
-                // var area = classAndArea.get('sum');
-                var gt_cos = classAndArea.getNumber('sum')
-                  .divide(1000000000); // transformando toneladas para gigatonelada de carbono
-
-                var tableColumns = ee.Feature(null)
-                    .set('class', classId)
-                    // .set('index',ee.String(classId).cat(obj.get('territory')))
-                    // .set('Área ha', area)
-                    .set('Gt COS', gt_cos);
-
-                return tableColumns;
-            }
-        );
-
-        return ee.FeatureCollection(ee.List(tableRows));
-    },
-    
- 
-    /**
-     * Calculate amount crossing a cover map (deforestation, mapbiomas)
-     * and a region map (states, biomes, municipalites)
-desc * descontinuado ~ @param image ~
-novo * @param image_class
-novo * @param image_quant
-     * @param territory 
-     * @param geometry
-     * @param scale
-modf * @param factor
+     * Area (km²) and the sum of `value` × area (ha) per class, in one pass.
+     *
+     * @param {Object} object
+     *   image_class: ee.Image, the class of each pixel
+     *   image_value: ee.Image|null, the value summed per hectare (t/ha, %)
+     *   territory: ee.Image, 1 inside the territory
+     *   geometry, scale
+     * @returns {ee.List} one dictionary per class: {class, area, weighted}
      */
     calculate: function (object) {
 
-        var reducer = ee.Reducer.sum().group(1, 'class').group(1, 'territory');
-        var pixelArea = ee.Image.pixelArea().divide(10000);
-        var pixelToneladas = object.image_quant
-        .multiply(object.factor).multiply(pixelArea);
-        
-        pixelArea = pixelArea.updateMask(pixelToneladas.gte(-2));
-        
-        var territotiesData = pixelToneladas.addBands(object.territory).addBands(object.image_class)
-            .reduceRegion({
-                reducer: reducer,
-                geometry: object.geometry,
-                scale: object.scale,
-                maxPixels: 1e13
-            });
+        var hectares = ee.Image.pixelArea().divide(10000);
+        var value = object.image_value ? object.image_value : ee.Image.constant(0);
 
-        territotiesData = ee.List(territotiesData.get('groups'));
-        // print(territotiesData);
-        var toneladas = territotiesData.map(Area.convert2table_adapt);
+        var valid = object.territory.mask()
+            .and(object.image_class.mask())
+            .and(object.image_value ? object.image_value.mask() : ee.Image.constant(1));
 
-        var territotiesData_areas = pixelArea.addBands(object.territory).addBands(object.image_class)
-            .reduceRegion({
-                reducer: reducer,
-                geometry: object.geometry,
-                scale: object.scale,
-                maxPixels: 1e13
-            });
+        var stack = hectares.divide(100)                // km²
+            .addBands(value.multiply(hectares))         // value × ha
+            .addBands(object.image_class.int())
+            .updateMask(valid);
 
-        territotiesData_areas = ee.List(territotiesData_areas.get('groups'));
+        var groups = stack.reduceRegion({
+            reducer: ee.Reducer.sum().repeat(2).group(2, 'class'),
+            geometry: object.geometry,
+            scale: object.scale,
+            maxPixels: 1e13,
+            tileScale: 4
+        }).get('groups');
 
-        var areas = territotiesData_areas.map(Area.convert2table);
+        return ee.List(groups).map(
+            function (group) {
+                group = ee.Dictionary(group);
+                var sums = ee.List(group.get('sum'));
 
-        toneladas = ee.FeatureCollection(toneladas).flatten();
-        areas = ee.FeatureCollection(areas).flatten();
-
-        // Definir a propriedade de junção como 'index'
-        var  joinKey = 'class';
-        var join = ee.Join.inner();
-        var filter_join = ee.Filter.equals({
-          'leftField':joinKey,
-          'rightField':joinKey,
-        });
-        
-        // Função para copiar as propriedades de dois Features juntos
-        function getJoin (feature) {
-          return  ee.Feature(null)
-            .copyProperties(feature.get('primary'))
-            .copyProperties(feature.get('secondary'));
-        }
-        var joinedFeatures = join.apply(toneladas, areas, filter_join).map(getJoin);
-        
-        // Verificar o resultado
-        // print('Joined Features:', joinedFeatures);
-        // print('toneladas:', toneladas);
-        // print('areas:', areas);
-        return joinedFeatures;
+                return ee.Dictionary({
+                    'class': group.get('class'),
+                    'area': sums.get(0),
+                    'weighted': sums.get(1)
+                });
+            }
+        );
     }
 
 };
@@ -211,12 +139,13 @@ var Collections = require('users/mapbiomas/user-toolkit:data/collections-soil.js
 var Disclaimers = require('users/mapbiomas/user-toolkit:data/disclaimers.js');
 var Panel = require('users/mapbiomas/user-toolkit:core/v1/panel.js');
 var Exports = require('users/mapbiomas/user-toolkit:core/v1/export.js');
+var Legends = require('users/mapbiomas/user-toolkit:data/legends.js');
 
 var App = {
 
     options: {
 
-        version: '2.2.0',
+        version: '2.2.1',
 
         logo: {
             image: Logos.solo
@@ -843,62 +772,94 @@ var App = {
 
             var geometry = App.options.activeFeature.geometry().bounds();
 
+            var collection = App.options.collections[regionName][collectionName];
+            var coverage = collection.coverage_reference;
+            var coverageNames = Legends.namesOf(regionName);
+            var dataType = App.options.dataType;
+
+            var isCarbon = dataType.indexOf('soc_') === 0;
+            var isTexture = dataType.indexOf('textural_') === 0;
+
+            // kg/m² × 10 = t/ha
+            var carbonFactor = dataType === 'soc_kg_m2_000_030cm' ? 10 : 1;
+
+            /**
+             * The land cover band of a year, or the last one when the
+             * reference doesn't reach that year.
+             */
+            var coverageOf = function (year) {
+                var bands = coverage.bandNames();
+                var matching = bands.filter(ee.Filter.stringEndsWith('item', year));
+
+                return coverage.select([matching.cat(bands.slice(-1)).get(0)]);
+            };
+
             var areas = bandIds.map(
                 function (band) {
-                    
-                    var year = band.slice(-4);
-                    var image_observed = App.options.data[App.options.dataType].select(band); // o calculo
-                    var image_quant,image_class;
-                    
-                    if (App.options.dataType.indexOf('cm') === -1){
-                      image_quant = App.options.data['soc_t_ha_000_030cm'].slice(-1);
-                      image_class = App.options.collections[regionName][collectionName]['coverage_reference'].slice(-1);
+
+                    var observed = App.options.data[dataType].select(band);
+                    var imageClass, imageValue;
+
+                    if (isCarbon) {
+                        imageClass = coverageOf(band.slice(-4));
+                        imageValue = observed.multiply(carbonFactor);
+                    } else if (isTexture) {
+                        imageClass = observed;
+                        imageValue = null;
                     } else {
-                      image_quant = App.options.data['soc_t_ha_000_030cm'].select('.*' + year);
-                      var image_coverage = App.options.collections[regionName][collectionName]['coverage_reference'].select('.*' + year);
-                      image_class = image_observed.multiply(100).add(image_coverage);
-                     
+                        imageClass = coverage.select([coverage.bandNames().get(-1)]);
+                        imageValue = observed;
                     }
-                  
-                    var factors = {
-                      'cos_0_30cm_t_ha':1, // mantem t/ha 
-                      'cos_0_30cm_kg_m2':10, // kg/m² para t/ha
-                    };
-                    var area = Area.calculate({
-                        "image_class": image_class,
-                        "image_quant": image_quant,
-                        "territory": territory,
-                        "geometry": geometry,
-                        // "scale": 30,
-                        "scale": 500,
-                        // "factor": factors[App.options.dataType], // hectares ou metros
-                        "factor": 1
+
+                    var rows = Area.calculate({
+                        'image_class': imageClass,
+                        'image_value': imageValue,
+                        'territory': territory,
+                        'geometry': geometry,
+                        'scale': 30
                     });
 
-                    area = ee.FeatureCollection(area).map(
-                        function (feature) {
-                            var className;
+                    return ee.FeatureCollection(rows.map(
+                        function (row) {
+                            row = ee.Dictionary(row);
 
-                            className = ee.Dictionary(App.options.className)
-                                .get(ee.Number(App.options.dataType.indexOf('soc_t_ha_000_030cm') === -1 ? feature.getNumber('class') : feature.getNumber('class').mod(100).int()));
+                            var value = ee.Number(row.get('class')).int().format('%d');
+                            var name = isTexture ? value : ee.Dictionary(coverageNames).get(value, value);
+                            var area = ee.Number(row.get('area'));
+                            var weighted = ee.Number(row.get('weighted'));
 
-                            // className = ee.Number(feature.get('class'));
+                            var feature = ee.Feature(null, {
+                                'class': ee.Number(row.get('class')).int(),
+                                'class_name': name,
+                                'band': band,
+                                'area_km2': area
+                            });
 
-                            return feature//.set('class_name', className)
-                              .set('band', band);
+                            if (isCarbon) {
+                                // t/ha × ha = t; / 1e9 = Gt
+                                feature = feature.set('soc_gt', weighted.divide(1e9));
+                            }
+
+                            if (!isCarbon && !isTexture) {
+                                // km² × 100 = ha
+                                feature = feature.set('mean_value', weighted.divide(area.multiply(100)));
+                            }
+
+                            return feature;
                         }
-                    );
-
-                    return area;
+                    ));
                 }
             );
 
             areas = ee.FeatureCollection(areas).flatten();
 
             var tableName = Exports.fileName(
-                [regionName, collectionName, App.options.dataType, featureName, 'area']);
+                [regionName, collectionName, dataType, featureName, 'area']);
 
-            Exports.table(areas, tableName);
+            var columns = Exports.AREA_COLUMNS.concat(
+                isCarbon ? ['soc_gt'] : isTexture ? [] : ['mean_value']);
+
+            Exports.table(areas, tableName, columns);
 
         },
         
