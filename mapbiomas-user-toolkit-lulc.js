@@ -92,6 +92,8 @@
  *    2.3.0 - Loads bolivia, ecuador, uruguay and venezuela 4.0, indonesia 5.0 and
  *            pampa 5.0, and the brazil 10 m collections 3 (beta) and 4
  *          - Loads mapbiomas-suriname collection 1.0
+ *    2.4.0 - Loads mapbiomas-amazon collection 7.0 (Pan-Amazon), coverage 1985-2025;
+ *            it publishes no transitions
  * 
  * @see
  *      Get the MapBiomas exported data in your "Google Drive/MAPBIOMAS-EXPORT" folder
@@ -121,7 +123,7 @@ var App = {
 
     options: {
 
-        version: '2.3.0',
+        version: '2.4.0',
 
         logo: {
             image: Logos.toolkit

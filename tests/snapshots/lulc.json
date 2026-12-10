@@ -1,9 +1,12 @@
 {
  "toolkit": "lulc",
- "version": "2.3.0",
+ "version": "2.4.0",
  "regions": {
   "mapbiomas-amazon": {
    "collections": {
+    "collection-7.0": [
+     "Coverage"
+    ],
     "collection-6.0": [
      "Coverage",
      "Transitions"
@@ -30,27 +33,27 @@
     ]
    },
    "flow": {
-    "collection": "collection-6.0",
+    "collection": "collection-7.0",
     "tables": 7,
     "table": "Biome",
     "dataType": "Coverage",
-    "layer": "Feature A 2023",
+    "layer": "Feature A 2025",
     "mapLayers": [
-     "Feature A 2023"
+     "Feature A 2025"
     ],
     "exports": [
      {
       "kind": "image.toDrive",
-      "description": "mapbiomas_amazon-collection_6_0-coverage-feature_a-2023",
-      "fileNamePrefix": "mapbiomas_amazon-collection_6_0-coverage-feature_a-2023",
+      "description": "mapbiomas_amazon-collection_7_0-coverage-feature_a-2025",
+      "fileNamePrefix": "mapbiomas_amazon-collection_7_0-coverage-feature_a-2025",
       "folder": "MAPBIOMAS-EXPORT",
       "scale": 30,
       "fileFormat": "GeoTIFF"
      },
      {
       "kind": "table.toDrive",
-      "description": "mapbiomas_amazon-collection_6_0-coverage-feature_a-area",
-      "fileNamePrefix": "mapbiomas_amazon-collection_6_0-coverage-feature_a-area",
+      "description": "mapbiomas_amazon-collection_7_0-coverage-feature_a-area",
+      "fileNamePrefix": "mapbiomas_amazon-collection_7_0-coverage-feature_a-area",
       "folder": "MAPBIOMAS-EXPORT",
       "fileFormat": "CSV"
      }
