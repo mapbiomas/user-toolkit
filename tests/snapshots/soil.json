@@ -1,6 +1,6 @@
 {
  "toolkit": "soil",
- "version": "2.2.1",
+ "version": "2.3.0",
  "regions": {
   "mapbiomas-brazil": {
    "collections": {
@@ -12,7 +12,9 @@
      "textural_classes",
      "textural_subgroups",
      "textural_groups",
-     "stoniness"
+     "stoniness",
+     "carbon_distance_to_sample_m",
+     "granulometry_distance_to_sample_m"
     ],
     "collection3-beta": [
      "soc_t_ha_000_030cm",

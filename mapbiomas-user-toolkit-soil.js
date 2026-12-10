@@ -53,6 +53,9 @@
  *            land cover class of the same year with its stock (soc_gt), texture per
  *            class, particle size and stoniness with their mean per land cover class
  *            (mean_value); computed at 30 m instead of 500 m
+ *    2.3.0 - Collection 4 (beta): distance to the nearest sample of carbon and of
+ *            particle size, in metres; the area CSV carries its mean per land cover
+ *            class (mean_value)
  * 
  */
 
@@ -145,7 +148,7 @@ var App = {
 
     options: {
 
-        version: '2.2.1',
+        version: '2.3.0',
 
         logo: {
             image: Logos.solo
@@ -172,7 +175,9 @@ var App = {
             'textural_classes':'textural_classes_',
             'textural_groups':'textural_groups_',
             'textural_subgroups':'textural_subgroups_',
-            'stoniness':'soil_depth_stoniness_'
+            'stoniness':'soil_depth_stoniness_',
+            'carbon_distance_to_sample_m':'',
+            'granulometry_distance_to_sample_m':''
         },
 
         dataType: 'soc_t_ha_000_030cm',
@@ -187,6 +192,8 @@ var App = {
           'textural_subgroups':null,
           'textural_groups':null,
           'stoniness':null,
+          'carbon_distance_to_sample_m':null,
+          'granulometry_distance_to_sample_m':null,
         },
 
         fileDimensions: {
@@ -199,6 +206,8 @@ var App = {
           'textural_subgroups': 256 * 124,
           'textural_groups': 256 * 124,
           'stoniness': 256 * 124,
+          'carbon_distance_to_sample_m': 256 * 124,
+          'granulometry_distance_to_sample_m': 256 * 124,
         },
 
         ranges: {
@@ -211,6 +220,8 @@ var App = {
           'textural_subgroups': {min:0, max:8},
           'textural_groups': {min:0,  max:5},
           'stoniness': {min:0,  max:100},
+          'carbon_distance_to_sample_m': {min:0, max:100000},
+          'granulometry_distance_to_sample_m': {min:0, max:100000},
         },
 
         vector: null,
@@ -227,6 +238,8 @@ var App = {
           'textural_subgroups': ['#ffffff','#a83800','#aa8686','#f4a582','#298289','#d7c5a5','#F8D488','#E4B074','#fffe73'],
           'textural_groups': ['#ffffff','#a83800','#aa8686','#b5d6ae','#fffe73','#d7c5a5'],
           'stoniness': ['#56008f','#7d00a3','#c300a9','#ff2f9a','#ff4f78','#ff6e63','#ff9678','#ffc5a1','#ffdfc6','#fff8eb','#fbf9f6'],
+          'carbon_distance_to_sample_m': ['#0d0887','#5302a3','#8b0aa5','#b83289','#db5c68','#f48849','#febc2a','#f0f921'],
+          'granulometry_distance_to_sample_m': ['#0d0887','#5302a3','#8b0aa5','#b83289','#db5c68','#f48849','#febc2a','#f0f921'],
         },
 
         taskid: 1,
@@ -259,7 +272,16 @@ var App = {
 
         var id = collection.assets[key];
 
-        if (collection.load !== 'by-depth' || id === undefined) {
+        if (id === undefined) {
+            return ee.Image(id);
+        }
+
+        // distance to the nearest sample (collection 4): one band, in metres
+        if (key.indexOf('_distance_to_sample_m') !== -1) {
+            return ee.Image(id).rename('distance');
+        }
+
+        if (collection.load !== 'by-depth') {
             return ee.Image(id);
         }
 

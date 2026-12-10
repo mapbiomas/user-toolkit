@@ -226,7 +226,7 @@ Land use and land cover toolkit (`mapbiomas-user-toolkit-lulc.js`). Each script 
 | irrigation | 2.1.2 |
 | mining | 2.1.2 |
 | pasture | 2.1.2 |
-| soil | 2.2.1 |
+| soil | 2.3.0 |
 | degradation | 1.0.0 |
 
 <details>

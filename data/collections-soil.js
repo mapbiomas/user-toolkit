@@ -214,6 +214,8 @@ var collections = {
                 'textural_subgroups':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_psd_textural_subgroup_v1',
                 'textural_groups':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_psd_textural_group_v1',
                 'stoniness':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_psd_stoniness_v1',
+                'carbon_distance_to_sample_m':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_carbon_distance_to_nearest_sample_v1',
+                'granulometry_distance_to_sample_m':'projects/mapbiomas-public/assets/brazil/soil/collection4/mapbiomas_brazil_collection4_soil_psd_distance_to_nearest_sample_v1',
             },
             'periods': {
                 'soc_t_ha_000_030cm': [
@@ -230,6 +232,8 @@ var collections = {
                 'textural_subgroups': ['000_010cm','000_020cm','000_030cm','020_040cm','030_060cm','060_100cm'],
                 'textural_groups': ['000_010cm','000_020cm','000_030cm','020_040cm','030_060cm','060_100cm'],
                 'stoniness': ['50vol','90vol'],
+                'carbon_distance_to_sample_m': ['distance'],
+                'granulometry_distance_to_sample_m': ['distance'],
             },
             'coverage_reference':ee.Image('projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3'),
         },
