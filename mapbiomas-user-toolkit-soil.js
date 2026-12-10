@@ -1067,7 +1067,6 @@ var App = {
                 'style': {
                     'height': '200px',
                     'stretch': 'vertical',
-                    'backgroundColor': '#cccccc',
                 },
             }),
 

@@ -46,7 +46,6 @@ var makeList = function (panel, prefix, region, periods, onToggle) {
                     'style': {
                         'padding': '2px',
                         'stretch': 'horizontal',
-                        'backgroundColor': '#dddddd',
                         'fontSize': '12px'
                     }
                 })
