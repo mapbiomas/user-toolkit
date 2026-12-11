@@ -143,10 +143,6 @@ var App = {
                     ['#FDAE61', 2, 'Medium'],
                     ['#2D7BB6', 3, 'High'],
                 ],
-                "style": {
-                    "backgroundColor": "#ffffff",
-                    "color": "#212121"
-                },
                 "orientation": "vertical"
             }
         }

@@ -289,10 +289,6 @@ var App = {
                     ["#ffa500", 6, 'Deforestation in  Secondary Vegetation',],
                     ["#212121", 7, 'Not applied',],
                 ],
-                "style": {
-                    "backgroundColor": "#ffffff",
-                    "color": "#212121"
-                },
                 "orientation": "vertical"
             }
         }

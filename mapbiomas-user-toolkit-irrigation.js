@@ -154,10 +154,6 @@ var App = {
                     ['#51e5ff', 2, 'Other irrigation systems',],
                     ['#ec368d', 3, 'Flooding (irrigated rice)',],
                 ],
-                "style": {
-                    "backgroundColor": "#ffffff",
-                    "color": "#212121"
-                },
                 "orientation": "vertical"
             }
         },
@@ -170,10 +166,6 @@ var App = {
                     ['#3D0841', 2, 'Irrigated rice',],
                     ['#8B1DB9', 3, 'Other irrigation systems',],
                 ],
-                "style": {
-                    "backgroundColor": "#ffffff",
-                    "color": "#212121"
-                },
                 "orientation": "vertical"
             }
         }

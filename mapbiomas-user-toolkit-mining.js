@@ -264,10 +264,6 @@ var App = {
                         ['#b2abd2', null, '1.3 Pedras Preciosas & Rochas Ornamentais'],
                         ['#5e3c99', null, '1.4 Não Identificado'],
                     ],
-                    "style": {
-                        "backgroundColor": "#ffffff",
-                        "color": "#212121"
-                    },
                     "orientation": "vertical"
                 },
                 {
@@ -277,10 +273,6 @@ var App = {
                         ['#92c5de', null, '2.3 Não Metálicas'],
                         ['#ca0020', null, '2.1 Energéticas'],
                     ],
-                    "style": {
-                        "backgroundColor": "#ffffff",
-                        "color": "#212121"
-                    },
                     "orientation": "vertical"
                 },
                 {
@@ -288,10 +280,6 @@ var App = {
                     "layers": [
                         ['#3caea3', null, '3.1 Outros'],
                     ],
-                    "style": {
-                        "backgroundColor": "#ffffff",
-                        "color": "#212121"
-                    },
                     "orientation": "vertical"
                 },
             ]
@@ -453,10 +441,6 @@ var App = {
                             "Atípica"
                         ]
                     ],
-                    "style": {
-                        "backgroundColor": "#ffffff",
-                        "color": "#212121"
-                    },
                     "orientation": "vertical"
                 },
                 {
@@ -488,10 +472,6 @@ var App = {
                             "Atípica"
                         ]
                     ],
-                    "style": {
-                        "backgroundColor": "#ffffff",
-                        "color": "#212121"
-                    },
                     "orientation": "vertical"
                 },
                 {
@@ -523,10 +503,6 @@ var App = {
                             "Sem Substância"
                         ]
                     ],
-                    "style": {
-                        "backgroundColor": "#ffffff",
-                        "color": "#212121"
-                    },
                     "orientation": "vertical"
                 },
                 {
@@ -558,10 +534,6 @@ var App = {
                             "Sem Substância"
                         ]
                     ],
-                    "style": {
-                        "backgroundColor": "#ffffff",
-                        "color": "#212121"
-                    },
                     "orientation": "vertical"
                 }
             ]

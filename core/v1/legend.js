@@ -35,7 +35,16 @@ var border = ee.Image()
         width: 15,
     });
 
+// Sets the colour keys only when the caller gave them, so the legend follows
+// the Code Editor theme (light or dark) by default.
+var withColours = function (style, colours) {
+    if (colours.color) { style.color = colours.color; }
+    if (colours.backgroundColor) { style.backgroundColor = colours.backgroundColor; }
+    return style;
+};
+
 var legend = function (params) {
+    var colours = params.style || {};
     var legendItens = params.layers
         .map(
             function (item) {
@@ -45,33 +54,28 @@ var legend = function (params) {
                             .visualize({
                                 "min": 1,
                                 "max": 2,
-                                "palette": item[0] + ',' + params.style.color
+                                "palette": item[0] + ',' + (colours.color || '#808080')
                             }),
                         "params": {
                             "region": region,
                             "format": 'png'
                         },
-                        "style": {
-                            "height": params.style.iconSize || '16px',
-                            "width": params.style.iconSize || '16px',
-                            "backgroundColor": params.style.backgroundColor,
+                        "style": withColours({
+                            "height": colours.iconSize || '16px',
+                            "width": colours.iconSize || '16px',
                             "margin": "2px 10px 4px 6px"
-                        }
+                        }, {"backgroundColor": colours.backgroundColor})
                     }),
                     ui.Label(
                         (item[1] !== null) ? '[' + String(item[1]) + '] ' + item[2] : item[2],
-                        {
-                            "backgroundColor": params.style.backgroundColor,
-                            "color": params.style.color,
-                            "fontSize": params.style.fontSize || '12px',
+                        withColours({
+                            "fontSize": colours.fontSize || '12px',
                             "margin": "4px 4px 4px -8px"
-                        }
+                        }, colours)
                     )
                 ],
                     ui.Panel.Layout.flow('horizontal'),
-                    {
-                        "backgroundColor": params.style.backgroundColor,
-                    }
+                    withColours({}, {"backgroundColor": colours.backgroundColor})
                 );
 
                 return layer;
@@ -80,11 +84,9 @@ var legend = function (params) {
     
     var widgets;
     if (params.title !== null){
-        var labelTitle = ui.Label(params.title || 'Legend', {
-            "color": params.style.color,
-            "backgroundColor": params.style.backgroundColor,
-            "fontSize": params.style.fontSize || '12px'
-        });
+        var labelTitle = ui.Label(params.title || 'Legend', withColours({
+            "fontSize": colours.fontSize || '12px'
+        }, colours));
         
         widgets = [labelTitle].concat(legendItens);
     } else {
@@ -94,11 +96,10 @@ var legend = function (params) {
     var panelLegend = ui.Panel({
         'widgets': widgets,
         'layout': ui.Panel.Layout.flow(params.orientation || 'vertical'),
-        'style': {
+        'style': withColours({
             'stretch': 'vertical',
-            'backgroundColor': params.style.backgroundColor,
             'position': 'bottom-left'
-        },
+        }, {'backgroundColor': colours.backgroundColor}),
     });
 
     return panelLegend;
