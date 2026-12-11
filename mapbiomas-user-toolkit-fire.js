@@ -79,6 +79,8 @@
  *            "N observations" for every data type
  *    2.5.0 - Ecuador collection 1.0 (2013-2025) and Venezuela collection 1.0 (2015-2025,
  *            with severity), with the platform's disclaimers
+ *    2.5.1 - Burned land cover drawn with each region's colours from data/legends.js;
+ *            classes above 69 used to show the colour of class 69
  * 
  */
 
@@ -166,7 +168,7 @@ var App = {
 
     options: {
 
-        version: '2.5.0',
+        version: '2.5.1',
 
         logo: {
             image: Logos.fire
@@ -448,6 +450,27 @@ var App = {
       });
     },
 
+    /**
+     * Land cover colours of the region, from data/legends.js, for the data types
+     * drawn by burned land cover class. The palette is indexed by class value,
+     * so classes above 69 (74, 81, 82...) get their own colour instead of the
+     * last one of classification9.
+     */
+    setPalette: function (region) {
+
+        var palette = Legends.paletteOf(region);
+
+        if (!palette) {
+            return;
+        }
+
+        ['annual_burned_coverage', 'accumulated_burned_coverage'].forEach(function (dataType) {
+            App.options.palette[dataType] = palette;
+            App.options.ranges[dataType] = {'min': 0, 'max': palette.length - 1};
+        });
+
+    },
+
     ui: {
 
         init: function () {
@@ -462,7 +485,7 @@ var App = {
 
             App.options.mapbiomasRegion = regionName;
 
-            // App.setPalette(regionName);
+            App.setPalette(regionName);
 
             App.ui.loadCollectionList(regionName);
             App.ui.loadTablesNames(regionName);
