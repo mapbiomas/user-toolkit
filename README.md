@@ -221,7 +221,7 @@ Land use and land cover toolkit (`mapbiomas-user-toolkit-lulc.js`). Each script 
 |---|---|
 | lulc | 2.4.0 |
 | deforestation-regeneration | 2.3.0 |
-| fire | 2.5.1 |
+| fire | 2.6.0 |
 | water | 2.3.0 |
 | irrigation | 2.1.2 |
 | mining | 2.1.2 |

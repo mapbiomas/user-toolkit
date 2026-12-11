@@ -81,6 +81,9 @@
  *            with severity), with the platform's disclaimers
  *    2.5.1 - Burned land cover drawn with each region's colours from data/legends.js;
  *            classes above 69 used to show the colour of class 69
+ *    2.6.0 - Fire frequency by land cover (fire_frequency_coverage) for Brazil collection 5.1
+ *            and the collections of Argentina, Bolivia, Chile, Colombia, Ecuador, Indonesia,
+ *            Paraguay and Peru
  * 
  */
 
@@ -168,7 +171,7 @@ var App = {
 
     options: {
 
-        version: '2.5.1',
+        version: '2.6.0',
 
         logo: {
             image: Logos.fire

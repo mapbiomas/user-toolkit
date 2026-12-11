@@ -33,6 +33,7 @@ var collections = {
                 'accumulated_burned': 'projects/mapbiomas-public/assets/argentina/fire/collection1/mapbiomas_argentina_fire_collection1_accumulated_burned_v1',
                 'accumulated_burned_coverage': 'projects/mapbiomas-public/assets/argentina/fire/collection1/mapbiomas_argentina_fire_collection1_accumulated_burned_coverage_v1',
                 'fire_frequency': 'projects/mapbiomas-public/assets/argentina/fire/collection1/mapbiomas_argentina_fire_collection1_frequency_burned_v1',
+                'fire_frequency_coverage': 'projects/mapbiomas-public/assets/argentina/fire/collection1/mapbiomas_argentina_fire_collection1_frequency_burned_coverage_v1',
                 'year_last_fire': 'projects/mapbiomas-public/assets/argentina/fire/collection1/mapbiomas_argentina_fire_collection1_year_last_fire_v1',
             },
             'periods': {
@@ -120,6 +121,22 @@ var collections = {
                     '2021_2025', '2022_2025', '2023_2025', '2024_2025',
                     '2025_2025'
                 ],
+                'fire_frequency_coverage': [
+                    '1999_1999', '1999_2000', '1999_2001', '1999_2002',
+                    '1999_2003', '1999_2004', '1999_2005', '1999_2006',
+                    '1999_2007', '1999_2008', '1999_2009', '1999_2010',
+                    '1999_2011', '1999_2012', '1999_2013', '1999_2014',
+                    '1999_2015', '1999_2016', '1999_2017', '1999_2018',
+                    '1999_2019', '1999_2020', '1999_2021', '1999_2022',
+                    '1999_2023', '1999_2024', '1999_2025', '2000_2025',
+                    '2001_2025', '2002_2025', '2003_2025', '2004_2025',
+                    '2005_2025', '2006_2025', '2007_2025', '2008_2025',
+                    '2009_2025', '2010_2025', '2011_2025', '2012_2025',
+                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
+                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
+                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
+                    '2025_2025'
+                ],
                 'year_last_fire': [
                     '2000', '2001', '2002', '2003',
                     '2004', '2005', '2006', '2007',
@@ -142,6 +159,7 @@ var collections = {
                 'accumulated_burned': 'projects/mapbiomas-public/assets/bolivia/fire/collection1/mapbiomas_bolivia_fire_collection1_accumulated_burned_v1',
                 'accumulated_burned_coverage': 'projects/mapbiomas-public/assets/bolivia/fire/collection1/mapbiomas_bolivia_fire_collection1_accumulated_burned_coverage_v1',
                 'fire_frequency': 'projects/mapbiomas-public/assets/bolivia/fire/collection1/mapbiomas_bolivia_fire_collection1_frequency_burned_v1',
+                'fire_frequency_coverage': 'projects/mapbiomas-public/assets/bolivia/fire/collection1/mapbiomas_bolivia_fire_collection1_frequency_burned_coverage_v1',
                 'year_last_fire': 'projects/mapbiomas-public/assets/bolivia/fire/collection1/mapbiomas_bolivia_fire_collection1_year_last_fire_v1',
             },
             'periods': {
@@ -222,6 +240,24 @@ var collections = {
                     '2025_2025'
                 ],
                 'fire_frequency': [
+                    '1995_1995', '1995_1996', '1995_1997', '1995_1998',
+                    '1995_1999', '1995_2000', '1995_2001', '1995_2002',
+                    '1995_2003', '1995_2004', '1995_2005', '1995_2006',
+                    '1995_2007', '1995_2008', '1995_2009', '1995_2010',
+                    '1995_2011', '1995_2012', '1995_2013', '1995_2014',
+                    '1995_2015', '1995_2016', '1995_2017', '1995_2018',
+                    '1995_2019', '1995_2020', '1995_2021', '1995_2022',
+                    '1995_2023', '1995_2024', '1995_2025', '1996_2025',
+                    '1997_2025', '1998_2025', '1999_2025', '2000_2025',
+                    '2001_2025', '2002_2025', '2003_2025', '2004_2025',
+                    '2005_2025', '2006_2025', '2007_2025', '2008_2025',
+                    '2009_2025', '2010_2025', '2011_2025', '2012_2025',
+                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
+                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
+                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
+                    '2025_2025'
+                ],
+                'fire_frequency_coverage': [
                     '1995_1995', '1995_1996', '1995_1997', '1995_1998',
                     '1995_1999', '1995_2000', '1995_2001', '1995_2002',
                     '1995_2003', '1995_2004', '1995_2005', '1995_2006',
@@ -1260,6 +1296,7 @@ var collections = {
                 'accumulated_burned': 'projects/mapbiomas-public/assets/brazil/fire/collection5_1/mapbiomas_fire_collection51_accumulated_burned_v1',
                 'accumulated_burned_coverage': 'projects/mapbiomas-public/assets/brazil/fire/collection5_1/mapbiomas_fire_collection51_accumulated_burned_coverage_v1',
                 'fire_frequency': 'projects/mapbiomas-public/assets/brazil/fire/collection5_1/mapbiomas_fire_collection51_fire_frequency_v1',
+                'fire_frequency_coverage': 'projects/mapbiomas-public/assets/brazil/fire/collection5_1/mapbiomas_fire_collection51_fire_frequency_coverage_v1',
                 'year_last_fire': 'projects/mapbiomas-public/assets/brazil/fire/collection5_1/mapbiomas_fire_collection51_year_last_fire_v1',
                 'severity': 'projects/mapbiomas-public/assets/brazil/fire/collection5_1/mapbiomas_fire_collection51_severity_class_v1',
                 'interval_since_fire': 'projects/mapbiomas-public/assets/brazil/fire/collection5_1/mapbiomas_fire_collection51_interval_since_fire_v1',
@@ -1386,6 +1423,29 @@ var collections = {
                     '1990_2025', '1989_2025', '1988_2025', '1987_2025',
                     '1986_2025'
                 ],
+                'fire_frequency_coverage': [
+                    '1985_1985', '1985_1986', '1985_1987', '1985_1988',
+                    '1985_1989', '1985_1990', '1985_1991', '1985_1992',
+                    '1985_1993', '1985_1994', '1985_1995', '1985_1996',
+                    '1985_1997', '1985_1998', '1985_1999', '1985_2000',
+                    '1985_2001', '1985_2002', '1985_2003', '1985_2004',
+                    '1985_2005', '1985_2006', '1985_2007', '1985_2008',
+                    '1985_2009', '1985_2010', '1985_2011', '1985_2012',
+                    '1985_2013', '1985_2014', '1985_2015', '1985_2016',
+                    '1985_2017', '1985_2018', '1985_2019', '1985_2020',
+                    '1985_2021', '1985_2022', '1985_2023', '1985_2024',
+                    '1985_2025', '2025_2025', '2024_2025', '2023_2025',
+                    '2022_2025', '2021_2025', '2020_2025', '2019_2025',
+                    '2018_2025', '2017_2025', '2016_2025', '2015_2025',
+                    '2014_2025', '2013_2025', '2012_2025', '2011_2025',
+                    '2010_2025', '2009_2025', '2008_2025', '2007_2025',
+                    '2006_2025', '2005_2025', '2004_2025', '2003_2025',
+                    '2002_2025', '2001_2025', '2000_2025', '1999_2025',
+                    '1998_2025', '1997_2025', '1996_2025', '1995_2025',
+                    '1994_2025', '1993_2025', '1992_2025', '1991_2025',
+                    '1990_2025', '1989_2025', '1988_2025', '1987_2025',
+                    '1986_2025'
+                ],
                 'year_last_fire': [
                     '1985', '1986', '1987', '1988',
                     '1989', '1990', '1991', '1992',
@@ -1446,6 +1506,7 @@ var collections = {
                 'accumulated_burned': 'projects/mapbiomas-public/assets/chile/fire/collection1/mapbiomas_chile_fire_collection1_accumulated_burned_v1',
                 'accumulated_burned_coverage': 'projects/mapbiomas-public/assets/chile/fire/collection1/mapbiomas_chile_fire_collection1_accumulated_burned_coverage_v1',
                 'fire_frequency': 'projects/mapbiomas-public/assets/chile/fire/collection1/mapbiomas_chile_fire_collection1_frequency_burned_v1',
+                'fire_frequency_coverage': 'projects/mapbiomas-public/assets/chile/fire/collection1/mapbiomas_chile_fire_collection1_frequency_burned_coverage_v1',
                 'year_last_fire': 'projects/mapbiomas-public/assets/chile/fire/collection1/mapbiomas_chile_fire_collection1_year_last_fire_v1',
             },
             'periods': {
@@ -1500,6 +1561,15 @@ var collections = {
                     '2021_2025', '2022_2025', '2023_2025', '2024_2025',
                     '2025_2025'
                 ],
+                'fire_frequency_coverage': [
+                    '2013_2013', '2013_2014', '2013_2015', '2013_2016',
+                    '2013_2017', '2013_2018', '2013_2019', '2013_2020',
+                    '2013_2021', '2013_2022', '2013_2023', '2013_2024',
+                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
+                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
+                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
+                    '2025_2025'
+                ],
                 'year_last_fire': [
                     '2014', '2015', '2016', '2017',
                     '2018', '2019', '2020', '2021',
@@ -1519,6 +1589,7 @@ var collections = {
                 'accumulated_burned': 'projects/mapbiomas-public/assets/colombia/fire/collection1/mapbiomas_colombia_fire_collection1_accumulated_burned_v1',
                 'accumulated_burned_coverage': 'projects/mapbiomas-public/assets/colombia/fire/collection1/mapbiomas_colombia_fire_collection1_accumulated_burned_coverage_v1',
                 'fire_frequency': 'projects/mapbiomas-public/assets/colombia/fire/collection1/mapbiomas_colombia_fire_collection1_frequency_burned_v1',
+                'fire_frequency_coverage': 'projects/mapbiomas-public/assets/colombia/fire/collection1/mapbiomas_colombia_fire_collection1_frequency_burned_coverage_v1',
                 'year_last_fire': 'projects/mapbiomas-public/assets/colombia/fire/collection1/mapbiomas_colombia_fire_collection1_year_last_fire_v1',
             },
             'mod100': [
@@ -1606,6 +1677,21 @@ var collections = {
                     '2007_2025', '2006_2025', '2005_2025', '2004_2025',
                     '2003_2025', '2002_2025', '2001_2025'
                 ],
+                'fire_frequency_coverage': [
+                    '2000_2000', '2000_2001', '2000_2002', '2000_2003',
+                    '2000_2004', '2000_2005', '2000_2006', '2000_2007',
+                    '2000_2008', '2000_2009', '2000_2010', '2000_2011',
+                    '2000_2012', '2000_2013', '2000_2014', '2000_2015',
+                    '2000_2016', '2000_2017', '2000_2018', '2000_2019',
+                    '2000_2020', '2000_2021', '2000_2022', '2000_2023',
+                    '2000_2024', '2000_2025', '2025_2025', '2024_2025',
+                    '2023_2025', '2022_2025', '2021_2025', '2020_2025',
+                    '2019_2025', '2018_2025', '2017_2025', '2016_2025',
+                    '2015_2025', '2014_2025', '2013_2025', '2012_2025',
+                    '2011_2025', '2010_2025', '2009_2025', '2008_2025',
+                    '2007_2025', '2006_2025', '2005_2025', '2004_2025',
+                    '2003_2025', '2002_2025', '2001_2025'
+                ],
                 'year_last_fire': [
                     '2001', '2002', '2003', '2004',
                     '2005', '2006', '2007', '2008',
@@ -1614,6 +1700,82 @@ var collections = {
                     '2017', '2018', '2019', '2020',
                     '2021', '2022', '2023', '2024',
                     '2025', '2026'
+                ],
+            },
+        },
+    },
+    'mapbiomas-ecuador': {
+        'collection-1.0': {
+            'assets': {
+                'annual_burned': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_annual_burned_v1',
+                'annual_burned_coverage': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_annual_burned_coverage_v1',
+                'monthly_burned': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_monthly_burned_v1',
+                'annual_burned_scar_size_range': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_annual_burned_scar_size_range_v1',
+                'accumulated_burned': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_accumulated_burned_v1',
+                'accumulated_burned_coverage': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_accumulated_burned_coverage_v1',
+                'fire_frequency': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_frequency_burned_v1',
+                'fire_frequency_coverage': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_frequency_burned_coverage_v1',
+            },
+            'periods': {
+                'annual_burned': [
+                    '2013', '2014', '2015', '2016',
+                    '2017', '2018', '2019', '2020',
+                    '2021', '2022', '2023', '2024',
+                    '2025'
+                ],
+                'annual_burned_coverage': [
+                    '2013', '2014', '2015', '2016',
+                    '2017', '2018', '2019', '2020',
+                    '2021', '2022', '2023', '2024',
+                    '2025'
+                ],
+                'monthly_burned': [
+                    '2013', '2014', '2015', '2016',
+                    '2017', '2018', '2019', '2020',
+                    '2021', '2022', '2023', '2024',
+                    '2025'
+                ],
+                'annual_burned_scar_size_range': [
+                    '2013', '2014', '2015', '2016',
+                    '2017', '2018', '2019', '2020',
+                    '2021', '2022', '2023', '2024',
+                    '2025'
+                ],
+                'accumulated_burned': [
+                    '2013_2013', '2013_2014', '2013_2015', '2013_2016',
+                    '2013_2017', '2013_2018', '2013_2019', '2013_2020',
+                    '2013_2021', '2013_2022', '2013_2023', '2013_2024',
+                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
+                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
+                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
+                    '2025_2025'
+                ],
+                'accumulated_burned_coverage': [
+                    '2013_2013', '2013_2014', '2013_2015', '2013_2016',
+                    '2013_2017', '2013_2018', '2013_2019', '2013_2020',
+                    '2013_2021', '2013_2022', '2013_2023', '2013_2024',
+                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
+                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
+                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
+                    '2025_2025'
+                ],
+                'fire_frequency': [
+                    '2013_2013', '2013_2014', '2013_2015', '2013_2016',
+                    '2013_2017', '2013_2018', '2013_2019', '2013_2020',
+                    '2013_2021', '2013_2022', '2013_2023', '2013_2024',
+                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
+                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
+                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
+                    '2025_2025'
+                ],
+                'fire_frequency_coverage': [
+                    '2013_2013', '2013_2014', '2013_2015', '2013_2016',
+                    '2013_2017', '2013_2018', '2013_2019', '2013_2020',
+                    '2013_2021', '2013_2022', '2013_2023', '2013_2024',
+                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
+                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
+                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
+                    '2025_2025'
                 ],
             },
         },
@@ -1678,6 +1840,7 @@ var collections = {
                 'accumulated_burned': 'projects/mapbiomas-public/assets/indonesia/fire/collection2/mapbiomas_indonesia_fire_collection2_accumulated_burned_v1',
                 'accumulated_burned_coverage': 'projects/mapbiomas-public/assets/indonesia/fire/collection2/mapbiomas_indonesia_fire_collection2_accumulated_burned_coverage_v1',
                 'fire_frequency': 'projects/mapbiomas-public/assets/indonesia/fire/collection2/mapbiomas_indonesia_fire_collection2_frequency_burned_v1',
+                'fire_frequency_coverage': 'projects/mapbiomas-public/assets/indonesia/fire/collection2/mapbiomas_indonesia_fire_collection2_frequency_burned_coverage_v1',
             },
             'periods': {
                 'annual_burned': [
@@ -1738,6 +1901,21 @@ var collections = {
                     '2024_2024'
                 ],
                 'fire_frequency': [
+                    '2000_2000', '2000_2001', '2000_2002', '2000_2003',
+                    '2000_2004', '2000_2005', '2000_2006', '2000_2007',
+                    '2000_2008', '2000_2009', '2000_2010', '2000_2011',
+                    '2000_2012', '2000_2013', '2000_2014', '2000_2015',
+                    '2000_2016', '2000_2017', '2000_2018', '2000_2019',
+                    '2000_2020', '2000_2021', '2000_2022', '2000_2023',
+                    '2000_2024', '2001_2024', '2002_2024', '2003_2024',
+                    '2004_2024', '2005_2024', '2006_2024', '2007_2024',
+                    '2008_2024', '2009_2024', '2010_2024', '2011_2024',
+                    '2012_2024', '2013_2024', '2014_2024', '2015_2024',
+                    '2016_2024', '2017_2024', '2018_2024', '2019_2024',
+                    '2020_2024', '2021_2024', '2022_2024', '2023_2024',
+                    '2024_2024'
+                ],
+                'fire_frequency_coverage': [
                     '2000_2000', '2000_2001', '2000_2002', '2000_2003',
                     '2000_2004', '2000_2005', '2000_2006', '2000_2007',
                     '2000_2008', '2000_2009', '2000_2010', '2000_2011',
@@ -1857,6 +2035,7 @@ var collections = {
                 'accumulated_burned': 'projects/mapbiomas-public/assets/paraguay/fire/collection2/mapbiomas_paraguay_fire_collection2_accumulated_burned_v1',
                 'accumulated_burned_coverage': 'projects/mapbiomas-public/assets/paraguay/fire/collection2/mapbiomas_paraguay_fire_collection2_accumulated_burned_coverage_v1',
                 'fire_frequency': 'projects/mapbiomas-public/assets/paraguay/fire/collection2/mapbiomas_paraguay_fire_collection2_frequency_burned_v1',
+                'fire_frequency_coverage': 'projects/mapbiomas-public/assets/paraguay/fire/collection2/mapbiomas_paraguay_fire_collection2_frequency_burned_coverage_v1',
                 'year_last_fire': 'projects/mapbiomas-public/assets/paraguay/fire/collection2/mapbiomas_paraguay_fire_collection2_year_last_fire_v1',
             },
             'periods': {
@@ -1981,6 +2160,29 @@ var collections = {
                     '2021_2025', '2022_2025', '2023_2025', '2024_2025',
                     '2025_2025'
                 ],
+                'fire_frequency_coverage': [
+                    '1985_1985', '1985_1986', '1985_1987', '1985_1988',
+                    '1985_1989', '1985_1990', '1985_1991', '1985_1992',
+                    '1985_1993', '1985_1994', '1985_1995', '1985_1996',
+                    '1985_1997', '1985_1998', '1985_1999', '1985_2000',
+                    '1985_2001', '1985_2002', '1985_2003', '1985_2004',
+                    '1985_2005', '1985_2006', '1985_2007', '1985_2008',
+                    '1985_2009', '1985_2010', '1985_2011', '1985_2012',
+                    '1985_2013', '1985_2014', '1985_2015', '1985_2016',
+                    '1985_2017', '1985_2018', '1985_2019', '1985_2020',
+                    '1985_2021', '1985_2022', '1985_2023', '1985_2024',
+                    '1985_2025', '1986_2025', '1987_2025', '1988_2025',
+                    '1989_2025', '1990_2025', '1991_2025', '1992_2025',
+                    '1993_2025', '1994_2025', '1995_2025', '1996_2025',
+                    '1997_2025', '1998_2025', '1999_2025', '2000_2025',
+                    '2001_2025', '2002_2025', '2003_2025', '2004_2025',
+                    '2005_2025', '2006_2025', '2007_2025', '2008_2025',
+                    '2009_2025', '2010_2025', '2011_2025', '2012_2025',
+                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
+                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
+                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
+                    '2025_2025'
+                ],
                 'year_last_fire': [
                     '1986', '1987', '1988', '1989',
                     '1990', '1991', '1992', '1993',
@@ -2070,6 +2272,7 @@ var collections = {
                 'accumulated_burned': 'projects/mapbiomas-public/assets/peru/fire/collection2/mapbiomas_peru_fire_collection2_accumulated_burned_v1',
                 'accumulated_burned_coverage': 'projects/mapbiomas-public/assets/peru/fire/collection2/mapbiomas_peru_fire_collection2_accumulated_burned_coverage_v1',
                 'fire_frequency': 'projects/mapbiomas-public/assets/peru/fire/collection2/mapbiomas_peru_fire_collection2_frequency_burned_v1',
+                'fire_frequency_coverage': 'projects/mapbiomas-public/assets/peru/fire/collection2/mapbiomas_peru_fire_collection2_frequency_burned_coverage_v1',
                 'year_last_fire': 'projects/mapbiomas-public/assets/peru/fire/collection2/mapbiomas_peru_fire_collection2_year_last_fire_v1',
             },
             'periods': {
@@ -2177,6 +2380,26 @@ var collections = {
                     '2019_2025', '2020_2025', '2021_2025', '2022_2025',
                     '2023_2025', '2024_2025', '2025_2025'
                 ],
+                'fire_frequency_coverage': [
+                    '1990_1990', '1990_1991', '1990_1992', '1990_1993',
+                    '1990_1994', '1990_1995', '1990_1996', '1990_1997',
+                    '1990_1998', '1990_1999', '1990_2000', '1990_2001',
+                    '1990_2002', '1990_2003', '1990_2004', '1990_2005',
+                    '1990_2006', '1990_2007', '1990_2008', '1990_2009',
+                    '1990_2010', '1990_2011', '1990_2012', '1990_2013',
+                    '1990_2014', '1990_2015', '1990_2016', '1990_2017',
+                    '1990_2018', '1990_2019', '1990_2020', '1990_2021',
+                    '1990_2022', '1990_2023', '1990_2024', '1990_2025',
+                    '1991_2025', '1992_2025', '1993_2025', '1994_2025',
+                    '1995_2025', '1996_2025', '1997_2025', '1998_2025',
+                    '1999_2025', '2000_2025', '2001_2025', '2002_2025',
+                    '2003_2025', '2004_2025', '2005_2025', '2006_2025',
+                    '2007_2025', '2008_2025', '2009_2025', '2010_2025',
+                    '2011_2025', '2012_2025', '2013_2025', '2014_2025',
+                    '2015_2025', '2016_2025', '2017_2025', '2018_2025',
+                    '2019_2025', '2020_2025', '2021_2025', '2022_2025',
+                    '2023_2025', '2024_2025', '2025_2025'
+                ],
                 'year_last_fire': [
                     '1991', '1992', '1993', '1994',
                     '1995', '1996', '1997', '1998',
@@ -2196,72 +2419,6 @@ var collections = {
             },
             'periods': {
                 'fire_monitor': null,
-            },
-        },
-    },
-    'mapbiomas-ecuador': {
-        'collection-1.0': {
-            'assets': {
-                'annual_burned': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_annual_burned_v1',
-                'annual_burned_coverage': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_annual_burned_coverage_v1',
-                'monthly_burned': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_monthly_burned_v1',
-                'annual_burned_scar_size_range': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_annual_burned_scar_size_range_v1',
-                'accumulated_burned': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_accumulated_burned_v1',
-                'accumulated_burned_coverage': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_accumulated_burned_coverage_v1',
-                'fire_frequency': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_frequency_burned_v1',
-            },
-            'periods': {
-                'annual_burned': [
-                    '2013', '2014', '2015', '2016',
-                    '2017', '2018', '2019', '2020',
-                    '2021', '2022', '2023', '2024',
-                    '2025'
-                ],
-                'annual_burned_coverage': [
-                    '2013', '2014', '2015', '2016',
-                    '2017', '2018', '2019', '2020',
-                    '2021', '2022', '2023', '2024',
-                    '2025'
-                ],
-                'monthly_burned': [
-                    '2013', '2014', '2015', '2016',
-                    '2017', '2018', '2019', '2020',
-                    '2021', '2022', '2023', '2024',
-                    '2025'
-                ],
-                'annual_burned_scar_size_range': [
-                    '2013', '2014', '2015', '2016',
-                    '2017', '2018', '2019', '2020',
-                    '2021', '2022', '2023', '2024',
-                    '2025'
-                ],
-                'accumulated_burned': [
-                    '2013_2013', '2013_2014', '2013_2015', '2013_2016',
-                    '2013_2017', '2013_2018', '2013_2019', '2013_2020',
-                    '2013_2021', '2013_2022', '2013_2023', '2013_2024',
-                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
-                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
-                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
-                    '2025_2025'
-                ],
-                'accumulated_burned_coverage': [
-                    '2013_2013', '2013_2014', '2013_2015', '2013_2016',
-                    '2013_2017', '2013_2018', '2013_2019', '2013_2020',
-                    '2013_2021', '2013_2022', '2013_2023', '2013_2024',
-                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
-                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
-                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
-                    '2025_2025'
-                ],
-                'fire_frequency': [
-                    '2013_2013', '2013_2014', '2013_2015', '2013_2016',
-                    '2013_2017', '2013_2018', '2013_2019', '2013_2020',
-                    '2013_2021', '2013_2022', '2013_2023', '2013_2024',
-                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
-                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
-                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
-                    '2025_2025'
-                ],
             },
         },
     },

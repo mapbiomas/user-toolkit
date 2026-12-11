@@ -1,6 +1,6 @@
 {
  "toolkit": "fire",
- "version": "2.5.1",
+ "version": "2.6.0",
  "regions": {
   "mapbiomas-argentina": {
    "collections": {
@@ -12,6 +12,7 @@
      "accumulated_burned",
      "accumulated_burned_coverage",
      "fire_frequency",
+     "fire_frequency_coverage",
      "year_last_fire"
     ]
    },
@@ -53,6 +54,7 @@
      "accumulated_burned",
      "accumulated_burned_coverage",
      "fire_frequency",
+     "fire_frequency_coverage",
      "year_last_fire"
     ]
    },
@@ -97,6 +99,7 @@
      "accumulated_burned",
      "accumulated_burned_coverage",
      "fire_frequency",
+     "fire_frequency_coverage",
      "year_last_fire",
      "severity",
      "interval_since_fire"
@@ -203,6 +206,7 @@
      "accumulated_burned",
      "accumulated_burned_coverage",
      "fire_frequency",
+     "fire_frequency_coverage",
      "year_last_fire"
     ]
    },
@@ -244,6 +248,7 @@
      "accumulated_burned",
      "accumulated_burned_coverage",
      "fire_frequency",
+     "fire_frequency_coverage",
      "year_last_fire"
     ]
    },
@@ -284,7 +289,8 @@
      "annual_burned_scar_size_range",
      "accumulated_burned",
      "accumulated_burned_coverage",
-     "fire_frequency"
+     "fire_frequency",
+     "fire_frequency_coverage"
     ]
    },
    "flow": {
@@ -326,7 +332,8 @@
      "monthly_burned",
      "accumulated_burned",
      "accumulated_burned_coverage",
-     "fire_frequency"
+     "fire_frequency",
+     "fire_frequency_coverage"
     ],
     "collection-1.0": [
      "annual_burned",
@@ -363,6 +370,7 @@
      "accumulated_burned",
      "accumulated_burned_coverage",
      "fire_frequency",
+     "fire_frequency_coverage",
      "year_last_fire"
     ],
     "collection-1.0": [
@@ -415,6 +423,7 @@
      "accumulated_burned",
      "accumulated_burned_coverage",
      "fire_frequency",
+     "fire_frequency_coverage",
      "year_last_fire"
     ],
     "collection-1.0": [
