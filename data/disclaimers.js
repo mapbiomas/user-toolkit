@@ -644,6 +644,101 @@ var notes = {
                 }
             ]
         },
+        "mapbiomas-ecuador": {
+            "label": "MapBiomas Fuego Ecuador",
+            "language": "es-ES",
+            "source": "platform",
+            "paragraphs": [
+                {
+                    "heading": false,
+                    "parts": [
+                        "La Colección 1 - Beta de MapBiomas Fuego Ecuador reúne información sobre las áreas afectadas por incendios para el período 2013–2025 con una ventana temporal anual y mensual."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "El mapeo de áreas quemadas se basó en mosaicos anuales de imágenes satelitales Landsat con una resolución de 30 metros clasificadas con algoritmos de aprendizaje profundo (Deep learning) para distinguir de manera binaria las áreas quemadas de las no quemadas."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Para mayor información sobre la metodología empleada en la generación de estos productos, consulte: ",
+                        {
+                            "text": "https://ecuador.mapbiomas.org/iniciativas-y-productos/fuego/por-area/area-quemada-anual/",
+                            "url": "https://ecuador.mapbiomas.org/iniciativas-y-productos/fuego/por-area/area-quemada-anual/"
+                        }
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Los productos disponibles incluyen:"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "a) Superficie quemada anual."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "b) Superficie quemada mensual."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "c) Tamaño de las cicatrices de fuego."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "d) Frecuencia de ocurrencia de incendios."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "e) Área quemada acumulada."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "f) Año de la última ocurrencia de fuego."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Los datos anuales también están disponibles por clases de Cobertura y Uso de Suelo, con base en la Colección 4 de MapBiomas Ecuador."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Esta primera colección, en versión Beta, aplica una metodología rigurosa adaptada al contexto de Ecuador. Al tratarse de una versión inicial, sugerimos usar los datos considerando que la metodología seguirá afinándose en próximas versiones."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Los datos de MapBiomas son públicos, abiertos y gratuitos bajo licencia Creative Commons CC-BY, siempre que se cite la fuente utilizando el siguiente formato:"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "“Proyecto MapBiomas – Colección 1 de MapBiomas Fuego Ecuador, accedido en [fecha] a través del enlace: [enlace]”."
+                    ]
+                }
+            ]
+        },
         "mapbiomas-indonesia": {
             "label": "MapBiomas Fire Indonesia",
             "language": "en-US",
@@ -896,6 +991,125 @@ var notes = {
                     "heading": false,
                     "parts": [
                         "Los datos de MapBiomas son públicos, abiertos y gratuitos bajo licencia Creative Commons CC-BY, siempre que se cite la fuente utilizando el siguiente formato: “Proyecto MapBiomas – Colección 2 de MapBiomas Fuego Peru, accedido en [fecha] a través del enlace: [enlace]”."
+                    ]
+                }
+            ]
+        },
+        "mapbiomas-venezuela": {
+            "label": "MapBiomas Fuego Venezuela",
+            "language": "es-ES",
+            "source": "platform",
+            "paragraphs": [
+                {
+                    "heading": false,
+                    "parts": [
+                        "NOTA INFORMATIVA - FUEGO VENEZUELA"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Actualizado: 12/2026"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "La Colección 1 (versión beta) de MapBiomas Fuego Venezuela presenta información sobre las áreas quemadas del territorio venezolano durante el período 2015–2025 (11 años), mediante mapas elaborados a partir de imágenes satelitales Landsat con una resolución espacial de 30 metros. Estos datos permiten analizar la distribución espacial, la extensión y la dinámica temporal de las áreas afectadas por el fuego."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "La colección comprende ocho productos:"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Área quemada anual."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Área quemada mensual."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Severidad"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Coberturas"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Área quemada acumulada."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Frecuencia de áreas quemadas."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Área quemada anual por tamaño de cicatriz."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Año de la última ocurrencia de fuego."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "El mapeo de las áreas quemadas se realizó mediante técnicas de aprendizaje profundo (Deep Learning), utilizando mosaicos anuales de imágenes Landsat y procedimientos de postclasificación para reducir posibles errores de detección. Los resultados también permiten analizar las áreas quemadas en relación con los distintos tipos de cobertura y uso del suelo."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Al tratarse de una versión beta, los datos y las estadísticas continúan en evaluación y podrán ajustarse en futuras colecciones. La evaluación realizada incluyó inspecciones visuales y comparaciones con otros productos satelitales, pero todavía no se dispone de una evaluación estadística independiente de exactitud de los mapas finales. Por ello, podrían presentarse errores de omisión o comisión en determinadas regiones y tipos de cobertura."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Para conocer los procedimientos de clasificación, las características de los productos y sus limitaciones, consulte el Documento de Bases Teóricas y Metodológicas (ATBD) de MapBiomas Fuego Venezuela, disponible en ",
+                        {
+                            "text": "https://venezuela.mapbiomas.org/",
+                            "url": "https://venezuela.mapbiomas.org/"
+                        },
+                        "."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Los datos de MapBiomas son públicos, abiertos y gratuitos bajo licencia Creative Commons CC-BY, y deben citarse siguiendo el formato: «MapBiomas – Colección 1 (versión beta) de MapBiomas Fuego Venezuela, consultada el [fecha] a través del enlace: [ENLACE]»."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Si tiene dudas, comentarios o sugerencias para mejorar los productos, puede escribir a: ",
+                        {
+                            "text": "mapbiomas.venezuela@gmail.com",
+                            "url": "mailto:mapbiomas.venezuela@gmail.com"
+                        },
+                        "."
                     ]
                 }
             ]

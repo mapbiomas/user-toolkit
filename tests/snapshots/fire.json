@@ -1,6 +1,6 @@
 {
  "toolkit": "fire",
- "version": "2.4.1",
+ "version": "2.5.0",
  "regions": {
   "mapbiomas-argentina": {
    "collections": {
@@ -275,6 +275,46 @@
     ]
    }
   },
+  "mapbiomas-ecuador": {
+   "collections": {
+    "collection-1.0": [
+     "annual_burned",
+     "annual_burned_coverage",
+     "monthly_burned",
+     "annual_burned_scar_size_range",
+     "accumulated_burned",
+     "accumulated_burned_coverage",
+     "fire_frequency"
+    ]
+   },
+   "flow": {
+    "collection": "collection-1.0",
+    "tables": 27,
+    "table": "Bosque Protectores (MAE, 2026)",
+    "dataType": "annual_burned",
+    "layer": "Feature A 2025",
+    "mapLayers": [
+     "Feature A 2025"
+    ],
+    "exports": [
+     {
+      "kind": "image.toDrive",
+      "description": "mapbiomas_ecuador-collection_1_0-annual_burned-feature_a-2025",
+      "fileNamePrefix": "mapbiomas_ecuador-collection_1_0-annual_burned-feature_a-2025",
+      "folder": "MAPBIOMAS-EXPORT",
+      "scale": 30,
+      "fileFormat": "GeoTIFF"
+     },
+     {
+      "kind": "table.toDrive",
+      "description": "mapbiomas_ecuador-collection_1_0-annual_burned-feature_a-area",
+      "fileNamePrefix": "mapbiomas_ecuador-collection_1_0-annual_burned-feature_a-area",
+      "folder": "MAPBIOMAS-EXPORT",
+      "fileFormat": "CSV"
+     }
+    ]
+   }
+  },
   "mapbiomas-indonesia": {
    "collections": {
     "fire_monitor": [
@@ -398,6 +438,44 @@
       "kind": "table.toDrive",
       "description": "mapbiomas_peru-fire_monitor-fire_monitor-feature_a-area",
       "fileNamePrefix": "mapbiomas_peru-fire_monitor-fire_monitor-feature_a-area",
+      "folder": "MAPBIOMAS-EXPORT",
+      "fileFormat": "CSV"
+     }
+    ]
+   }
+  },
+  "mapbiomas-venezuela": {
+   "collections": {
+    "collection-1.0": [
+     "annual_burned",
+     "annual_burned_coverage",
+     "monthly_burned",
+     "annual_burned_scar_size_range",
+     "severity"
+    ]
+   },
+   "flow": {
+    "collection": "collection-1.0",
+    "tables": 11,
+    "table": "Administrative Regions",
+    "dataType": "annual_burned",
+    "layer": "Feature A 2025",
+    "mapLayers": [
+     "Feature A 2025"
+    ],
+    "exports": [
+     {
+      "kind": "image.toDrive",
+      "description": "mapbiomas_venezuela-collection_1_0-annual_burned-feature_a-2025",
+      "fileNamePrefix": "mapbiomas_venezuela-collection_1_0-annual_burned-feature_a-2025",
+      "folder": "MAPBIOMAS-EXPORT",
+      "scale": 30,
+      "fileFormat": "GeoTIFF"
+     },
+     {
+      "kind": "table.toDrive",
+      "description": "mapbiomas_venezuela-collection_1_0-annual_burned-feature_a-area",
+      "fileNamePrefix": "mapbiomas_venezuela-collection_1_0-annual_burned-feature_a-area",
       "folder": "MAPBIOMAS-EXPORT",
       "fileFormat": "CSV"
      }

@@ -2199,6 +2199,110 @@ var collections = {
             },
         },
     },
+    'mapbiomas-ecuador': {
+        'collection-1.0': {
+            'assets': {
+                'annual_burned': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_annual_burned_v1',
+                'annual_burned_coverage': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_annual_burned_coverage_v1',
+                'monthly_burned': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_monthly_burned_v1',
+                'annual_burned_scar_size_range': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_annual_burned_scar_size_range_v1',
+                'accumulated_burned': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_accumulated_burned_v1',
+                'accumulated_burned_coverage': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_accumulated_burned_coverage_v1',
+                'fire_frequency': 'projects/mapbiomas-public/assets/ecuador/fire/collection1/mapbiomas_ecuador_fire_collection1_frequency_burned_v1',
+            },
+            'periods': {
+                'annual_burned': [
+                    '2013', '2014', '2015', '2016',
+                    '2017', '2018', '2019', '2020',
+                    '2021', '2022', '2023', '2024',
+                    '2025'
+                ],
+                'annual_burned_coverage': [
+                    '2013', '2014', '2015', '2016',
+                    '2017', '2018', '2019', '2020',
+                    '2021', '2022', '2023', '2024',
+                    '2025'
+                ],
+                'monthly_burned': [
+                    '2013', '2014', '2015', '2016',
+                    '2017', '2018', '2019', '2020',
+                    '2021', '2022', '2023', '2024',
+                    '2025'
+                ],
+                'annual_burned_scar_size_range': [
+                    '2013', '2014', '2015', '2016',
+                    '2017', '2018', '2019', '2020',
+                    '2021', '2022', '2023', '2024',
+                    '2025'
+                ],
+                'accumulated_burned': [
+                    '2013_2013', '2013_2014', '2013_2015', '2013_2016',
+                    '2013_2017', '2013_2018', '2013_2019', '2013_2020',
+                    '2013_2021', '2013_2022', '2013_2023', '2013_2024',
+                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
+                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
+                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
+                    '2025_2025'
+                ],
+                'accumulated_burned_coverage': [
+                    '2013_2013', '2013_2014', '2013_2015', '2013_2016',
+                    '2013_2017', '2013_2018', '2013_2019', '2013_2020',
+                    '2013_2021', '2013_2022', '2013_2023', '2013_2024',
+                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
+                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
+                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
+                    '2025_2025'
+                ],
+                'fire_frequency': [
+                    '2013_2013', '2013_2014', '2013_2015', '2013_2016',
+                    '2013_2017', '2013_2018', '2013_2019', '2013_2020',
+                    '2013_2021', '2013_2022', '2013_2023', '2013_2024',
+                    '2013_2025', '2014_2025', '2015_2025', '2016_2025',
+                    '2017_2025', '2018_2025', '2019_2025', '2020_2025',
+                    '2021_2025', '2022_2025', '2023_2025', '2024_2025',
+                    '2025_2025'
+                ],
+            },
+        },
+    },
+    'mapbiomas-venezuela': {
+        'collection-1.0': {
+            'assets': {
+                'annual_burned': 'projects/mapbiomas-public/assets/venezuela/fire/collection1/mapbiomas_venezuela_fire_collection1_annual_burned_v1',
+                'annual_burned_coverage': 'projects/mapbiomas-public/assets/venezuela/fire/collection1/mapbiomas_venezuela_fire_collection1_annual_burned_coverage_v1',
+                'monthly_burned': 'projects/mapbiomas-public/assets/venezuela/fire/collection1/mapbiomas_venezuela_fire_collection1_monthly_burned_v1',
+                'annual_burned_scar_size_range': 'projects/mapbiomas-public/assets/venezuela/fire/collection1/mapbiomas_venezuela_fire_collection1_annual_burned_scar_size_range_v1',
+                'severity': 'projects/mapbiomas-public/assets/venezuela/fire/collection1/mapbiomas_venezuela_fire_collection1_severity_class_v1',
+            },
+            'periods': {
+                'annual_burned': [
+                    '2015', '2016', '2017', '2018',
+                    '2019', '2020', '2021', '2022',
+                    '2023', '2024', '2025'
+                ],
+                'annual_burned_coverage': [
+                    '2015', '2016', '2017', '2018',
+                    '2019', '2020', '2021', '2022',
+                    '2023', '2024', '2025'
+                ],
+                'monthly_burned': [
+                    '2015', '2016', '2017', '2018',
+                    '2019', '2020', '2021', '2022',
+                    '2023', '2024', '2025'
+                ],
+                'annual_burned_scar_size_range': [
+                    '2015', '2016', '2017', '2018',
+                    '2019', '2020', '2021', '2022',
+                    '2023', '2024', '2025'
+                ],
+                'severity': [
+                    '2015', '2016', '2017', '2018',
+                    '2019', '2020', '2021', '2022',
+                    '2023', '2024', '2025'
+                ],
+            },
+        },
+    },
 };
 
 /**

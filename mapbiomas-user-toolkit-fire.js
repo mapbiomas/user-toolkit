@@ -77,6 +77,8 @@
  *    2.4.1 - The area CSV names each class: land cover classes from data/legends.js,
  *            months, fire counts, years and severity levels; it used to say
  *            "N observations" for every data type
+ *    2.5.0 - Ecuador collection 1.0 (2013-2025) and Venezuela collection 1.0 (2015-2025,
+ *            with severity), with the platform's disclaimers
  * 
  */
 
@@ -164,7 +166,7 @@ var App = {
 
     options: {
 
-        version: '2.4.1',
+        version: '2.5.0',
 
         logo: {
             image: Logos.fire
@@ -176,9 +178,11 @@ var App = {
             'mapbiomas-brazil',
             'mapbiomas-chile',
             'mapbiomas-colombia',
+            'mapbiomas-ecuador',
             'mapbiomas-indonesia',
             'mapbiomas-paraguay',
-            'mapbiomas-peru'
+            'mapbiomas-peru',
+            'mapbiomas-venezuela'
         ]),
 
         collections: Collections.pick([
@@ -187,9 +191,11 @@ var App = {
             'mapbiomas-brazil',
             'mapbiomas-chile',
             'mapbiomas-colombia',
+            'mapbiomas-ecuador',
             'mapbiomas-indonesia',
             'mapbiomas-paraguay',
-            'mapbiomas-peru'
+            'mapbiomas-peru',
+            'mapbiomas-venezuela'
         ]),
 
         // Brazil first: its note is the one shown when the toolkit opens
@@ -199,9 +205,11 @@ var App = {
             'mapbiomas-bolivia',
             'mapbiomas-chile',
             'mapbiomas-colombia',
+            'mapbiomas-ecuador',
             'mapbiomas-indonesia',
             'mapbiomas-paraguay',
-            'mapbiomas-peru'
+            'mapbiomas-peru',
+            'mapbiomas-venezuela'
         ]),
 
         bandsNames: {
@@ -531,7 +539,17 @@ var App = {
                               // após o fogo como <produto>_YYYY, não classification_YYYY
                               App.options.data[key] = ee.Image(App.options.collections[regionName][collectioName].assets[key])
                                   .regexpRename('^fire_recurrence_', 'fire_frequency_')
-                                  .regexpRename('^(year_last_fire|time_after_fire|severity_class|interval_since_fire)_', 'classification_');
+                                  .regexpRename('^(year_last_fire|time_after_fire|severity_class|interval_since_fire)_', 'classification_')
+                                  // a Venezuela C1 publica a área queimada mensal como burned_month_YYYY
+                                  .regexpRename('^burned_month_', 'burned_monthly_');
+
+                              // a Venezuela C1 publica a área queimada anual como classification_YYYY,
+                              // com 0 onde não queimou; nas outras coleções só existe o 1
+                              if (key === 'annual_burned') {
+                                  App.options.data[key] = App.options.data[key]
+                                      .regexpRename('^classification_', 'burned_area_')
+                                      .selfMask();
+                              }
                             
                           });
                           
@@ -1184,9 +1202,11 @@ var App = {
                     'mapbiomas-brazil',
                     'mapbiomas-chile',
                     'mapbiomas-colombia',
+                    'mapbiomas-ecuador',
                     'mapbiomas-indonesia',
                     'mapbiomas-paraguay',
                     'mapbiomas-peru',
+                    'mapbiomas-venezuela',
                 ],
                 'placeholder': 'None',
                 'style': {
