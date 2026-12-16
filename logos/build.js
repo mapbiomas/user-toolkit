@@ -16,7 +16,8 @@ var LOGOS = {
     agua: 'mapbiomas-agua-logo.png',
     fire: 'mapbiomas-fire-logo.png',
     solo: 'mapbiomas-solo-logo.png',
-    degradacao: 'mapbiomas-degradacao-logo.jpg'
+    degradacao: 'mapbiomas-degradacao-logo.jpg',
+    carbono: 'mapbiomas-carbono-logo.png'
 };
 
 var TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg' };

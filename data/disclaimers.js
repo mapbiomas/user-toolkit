@@ -24,6 +24,85 @@
  */
 
 var notes = {
+    "carbon": {
+        "mapbiomas-brazil": {
+            "label": "MapBiomas Carbono Brasil",
+            "language": "pt-BR",
+            "source": "manual",
+            "paragraphs": [
+                {
+                    "heading": true,
+                    "parts": [
+                        "NOTA INFORMATIVA - MAPBIOMAS CARBONO"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Atualizado em: 12/2026"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "A Coleção 1 (beta) do MapBiomas Carbono apresenta mapas anuais do estoque de carbono da biomassa acima do solo para todo o Brasil, de 2013 a 2025, com resolução espacial de 30 m. Os estoques são expressos em toneladas de carbono por hectare (t C/ha) e são estimados a partir de dados de campo (por exemplo, do Inventário Florestal Nacional - IFN), sensoriamento remoto e modelagem por aprendizado de máquina."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Por se tratar de uma versão beta, os dados são preliminares e estão em fase de avaliação e validação. Valores absolutos de estoque e mudança de carbono entre anos, padrões espaciais e tendências podem mudar nas próximas coleções, à medida que novos dados de campo forem incorporados e os métodos forem aprimorados e harmonizados. Recomenda-se sempre informar a coleção utilizada e a data de acesso."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Os resultados são apresentados para todos os biomas brasileiros e por classe de cobertura e uso da terra (Floresta, Vegetação Herbácea e Arbustiva e Agropecuária), definidas pela Coleção 11 de mapas anuais de cobertura e uso da terra do MapBiomas. Com isso, é possível acompanhar, ano a ano, como o carbono da biomassa acima do solo se distribui no território nacional e entre classes de cobertura e uso da terra, ao longo da série, observadas as ressalvas sobre as variações entre anos descritas abaixo."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Esta coleção não inclui a biomassa abaixo do solo (raízes), a madeira morta, a serapilheira nem o carbono do solo; o MapBiomas Solo mapeia e disponibiliza os estoques de carbono orgânico do solo."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Atenção: Os mapas foram desenvolvidos com rigor técnico-científico, usando os melhores dados de campo disponíveis, após curadoria, padronização e harmonização, combinados com dados de sensoriamento remoto, informações ambientais e técnicas de modelagem. No entanto, esses produtos ainda apresentam limitações, principalmente devido à baixa densidade de dados de campo, sobretudo fora das formações florestais, e ao uso de métodos diferentes por tipo de vegetação e bioma. As incertezas tendem a ser maiores em pixels individuais e em regiões com poucos dados de campo; resultados agregados (por exemplo, por município, bioma ou classe) tendem a ser mais robustos que valores por pixel."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Em sistemas com retirada frequente de biomassa ao longo do ano, por colheita ou pastejo, como a agricultura e os sistemas pastoris (pastagens plantadas e pastagens naturais), o estoque estimado depende da época de referência adotada e não representa a variação intra-anual. A comparação desses sistemas entre si e com as formações naturais deve ser feita com cautela por conta das diferenças nas abordagens metodológicas utilizadas. Nesta versão, as variações entre anos podem refletir incertezas do modelo e não devem ser interpretadas diretamente como emissões ou remoções de carbono. Por ser uma versão beta, os dados dessa coleção não são recomendados para fins regulatórios, inventários oficiais ou certificação e comercialização de créditos de carbono. Para mais detalhes sobre os métodos utilizados, consulte a descrição metodológica e o ATBD (Documento de Base Teórica do Algoritmo) no site do MapBiomas (",
+                        {
+                            "text": "https://brasil.mapbiomas.org/iniciativas-e-produtos/carbono/",
+                            "url": "https://brasil.mapbiomas.org/iniciativas-e-produtos/carbono/"
+                        },
+                        ")."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Se desejar contribuir com sugestões, críticas ou ideias para melhorar este trabalho, entre em contato conosco pelo e-mail ",
+                        {
+                            "text": "contato@mapbiomas.org",
+                            "url": "mailto:contato@mapbiomas.org"
+                        },
+                        "."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Os dados do MapBiomas são públicos, abertos e gratuitos sob licença CC-BY e mediante referência à fonte, no seguinte formato: \"Projeto MapBiomas - Coleção [versão] da Série de Mapas Anuais do Estoque de Carbono na Biomassa Acima do Solo do Brasil, acessado em [data] através do link: [LINK]\"."
+                    ]
+                }
+            ]
+        }
+    },
     "degradation": {
         "mapbiomas-brazil": {
             "label": "MapBiomas Degradação Brasil",

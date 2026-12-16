@@ -1,0 +1,41 @@
+{
+ "toolkit": "carbon",
+ "version": "1.0.0",
+ "regions": {
+  "mapbiomas-brazil": {
+   "collections": {
+    "collection1-beta": [
+     "aboveground_biomass_carbon"
+    ]
+   },
+   "flow": {
+    "collection": "collection1-beta",
+    "tables": 40,
+    "table": "AMACRO (IBGE, 2026)",
+    "dataType": "aboveground_biomass_carbon",
+    "layer": "Feature A 2025",
+    "mapLayers": [
+     "Feature A 2025"
+    ],
+    "exports": [
+     {
+      "kind": "image.toDrive",
+      "description": "mapbiomas_brazil-collection1_beta-aboveground_biomass_carbon-feature_a-2025",
+      "fileNamePrefix": "mapbiomas_brazil-collection1_beta-aboveground_biomass_carbon-feature_a-2025",
+      "folder": "MAPBIOMAS-EXPORT",
+      "scale": 30,
+      "fileFormat": "GeoTIFF"
+     },
+     {
+      "kind": "table.toDrive",
+      "description": "mapbiomas_brazil-collection1_beta-aboveground_biomass_carbon-feature_a-area",
+      "fileNamePrefix": "mapbiomas_brazil-collection1_beta-aboveground_biomass_carbon-feature_a-area",
+      "folder": "MAPBIOMAS-EXPORT",
+      "fileFormat": "CSV"
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

@@ -37,6 +37,7 @@ The **User Toolkit** is a set of Google Earth Engine (GEE) Code Editor apps that
 | **Mining** | Mined substances (industrial and artisanal mining) | Brazil C11 | [mining](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-mining.js) |
 | **Pasture** | Pasture quality and vigor | Brazil C11 | [pasture](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-pasture.js) |
 | **Soil** (beta) | Soil organic carbon, texture, granulometry, stoniness | Brazil | [soil](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-soil.js) |
+| **Carbon** (beta) | Aboveground biomass carbon (t C/ha), 2013-2025; the area CSV gives the stock and mean per land cover class | Brazil C1 | [carbon](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-carbon.js) |
 | **Degradation** | Edge area and age, patch size, morphology, isolation, fire, secondary vegetation age, canopy disturbance, selective logging | Brazil C10.1 | [degradation](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-degradation.js) |
 
 There are also small helper scripts: `calculate-area`, `calculate-area-using-vector`, and three for downloading Landsat mosaics.
@@ -228,6 +229,7 @@ Land use and land cover toolkit (`mapbiomas-user-toolkit-lulc.js`). Each script 
 | pasture | 2.1.2 |
 | soil | 2.3.0 |
 | degradation | 1.0.0 |
+| carbon | 1.0.0 |
 
 <details>
 <summary>Land use and land cover release history</summary>
