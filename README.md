@@ -39,6 +39,7 @@ The **User Toolkit** is a set of Google Earth Engine (GEE) Code Editor apps that
 | **Soil** (beta) | Soil organic carbon, texture, granulometry, stoniness | Brazil | [soil](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-soil.js) |
 | **Carbon** (beta) | Aboveground biomass carbon (t C/ha), 2013-2025; the area CSV gives the stock and mean per land cover class | Brazil C1 | [carbon](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-carbon.js) |
 | **Degradation** | Edge area and age, patch size, morphology, isolation, fire, secondary vegetation age, canopy disturbance, selective logging | Brazil C10.1 | [degradation](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-degradation.js) |
+| **Urban** | Annual urbanized area, urbanization periods, urban vegetation, urban slope, height above the nearest drainage; heat island classification and intensity (Brazil, beta) | Brazil C3, Argentina C1 | [urban](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-urban.js) |
 
 There are also small helper scripts: `calculate-area`, `calculate-area-using-vector`, and three for downloading Landsat mosaics.
 
@@ -230,6 +231,7 @@ Land use and land cover toolkit (`mapbiomas-user-toolkit-lulc.js`). Each script 
 | soil | 2.3.0 |
 | degradation | 1.0.0 |
 | carbon | 1.0.0 |
+| urban | 1.0.0 |
 
 <details>
 <summary>Land use and land cover release history</summary>

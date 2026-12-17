@@ -17,7 +17,7 @@ var harness = require('./harness');
 var ROOT = path.join(__dirname, '..');
 var SNAPSHOTS = path.join(__dirname, 'snapshots');
 var TOOLKITS = ['lulc', 'deforestation-regeneration', 'fire', 'water', 'irrigation',
-    'mining', 'pasture', 'soil', 'degradation', 'carbon'];
+    'mining', 'pasture', 'soil', 'degradation', 'carbon', 'urban'];
 
 // the newest Select whose placeholder matches, created after index `since`
 function newestSelect(widgets, since, rx) {

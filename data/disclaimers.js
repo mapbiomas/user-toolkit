@@ -1316,6 +1316,155 @@ var notes = {
                 }
             ]
         }
+    },
+    "urban": {
+        "mapbiomas-brazil": {
+            "label": "MapBiomas Urbano Brasil",
+            "language": "pt-BR",
+            "source": "platform",
+            "paragraphs": [
+                {
+                    "heading": false,
+                    "parts": [
+                        "NOTA INFORMATIVA - URBANO"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Atualizado em: 11/2026"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "O módulo Urbano do MapBiomas contempla produtos que permitem analisar a expansão das cidades brasileiras, as características da vegetação presente nos espaços urbanos e aspectos ambientais e físicos relacionados à ocupação do território. Os dados possibilitam acompanhar a evolução da urbanização, identificar padrões de ocupação e avaliar características do ambiente urbano, incluindo declividade, proximidade da rede de drenagem e temperatura da superfície terrestre. Esta terceira versão do módulo Urbano do MapBiomas inclui nova camada de luzes noturnas, com uma resolução espacial de 250 metros e as camadas de Ilhas de calor, tanto de intensidade por pixel quanto classificação em setores censitários para o verão e inverno de uma amostra de quatro anos a partir de 2021. O módulo é baseado na Coleção 11 dos mapas anuais de cobertura e uso da terra do Brasil do MapBiomas."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Urbanização anual: Apresenta o mapeamento anual das áreas urbanizadas do Brasil, permitindo acompanhar a expansão das cidades e as mudanças na ocupação urbana ao longo do tempo. Os dados são derivados do mapeamento anual de cobertura e uso da terra do MapBiomas (Cobertura 30m), com identificação da classe de áreas urbanizadas (classe 24). O mapeamento utiliza imagens dos satélites Landsat, com resolução espacial de 30 metros, e está disponível para o período de 1985 a 2025."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Períodos de urbanização: Identifica o período em que cada área foi convertida em área urbanizada pela primeira vez, permitindo compreender a dinâmica histórica de expansão das cidades brasileiras. Os dados são organizados em intervalos de cinco anos, desde as áreas urbanizadas até 1985 até as conversões mais recentes da série histórica. O produto é derivado dos mapas anuais de cobertura e uso da terra do MapBiomas, com resolução espacial de 30 metros, abrangendo o período de 1985 a 2025."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Vegetação urbana: Apresenta o detalhamento da vegetação nas áreas urbanizadas, permitindo identificar e diferenciar a vegetação intraurbana, como aquela presente em praças, parques e demais espaços vegetados públicos ou privados, dos grandes maciços vegetais e da vegetação periurbana. O produto contribui para a análise da distribuição dos espaços verdes nas cidades e para estudos relacionados à infraestrutura verde, conservação da biodiversidade, regulação microclimática e planejamento urbano. Os dados são derivados do mapeamento de cobertura e uso da terra do MapBiomas, com resolução espacial de 30 metros, e abrangem o período de 1985 a 2025."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Declividade urbana: Apresenta as características topográficas das áreas urbanizadas, classificando o terreno conforme suas faixas de inclinação: até 10%, entre 10% e 20%, entre 20% e 30% e acima de 30%. O produto é elaborado a partir do cruzamento das áreas urbanizadas mapeadas pelo MapBiomas com o modelo digital de elevação NASA DEM, ambos com resolução espacial de 30 metros. Essas informações podem apoiar análises de planejamento urbano, ocupação de áreas suscetíveis a processos erosivos e movimentos de massa, além de estudos sobre drenagem e infraestrutura urbana."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Altura da drenagem mais próxima: Apresenta a elevação relativa das áreas urbanizadas em relação à rede de drenagem mais próxima, utilizando o modelo HAND (Height Above Nearest Drainage). O produto permite identificar áreas urbanas situadas em diferentes níveis de elevação em relação aos cursos d'água, classificadas em três categorias: até 3 metros, entre 3 e 6 metros e acima de 6 metros. Os dados são obtidos pelo cruzamento do mapeamento de áreas urbanizadas do MapBiomas com o modelo HAND e podem contribuir para estudos de planejamento territorial, gestão de recursos hídricos e identificação de áreas urbanas potencialmente suscetíveis a inundações."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Intensidade da ilha de calor: Apresenta a intensidade das ilhas de calor urbanas de superfície (Surface Urban Heat Island – SUHI), expressa pela diferença entre a temperatura média da superfície terrestre nas áreas urbanizadas e a temperatura média de uma área de referência não urbanizada no entorno. Valores positivos indicam superfícies urbanas mais quentes que as áreas de referência, enquanto valores negativos indicam superfícies mais frias. O mapeamento utiliza dados de temperatura da superfície terrestre (LST) derivados de imagens Landsat 8 e 9 (Collection 2 Level-2), para o período de 2020 a 2024. A intensidade é calculada considerando áreas de referência localizadas em um raio de 5 km das áreas urbanizadas, possibilitando identificar diferenças térmicas no espaço urbano e subsidiar estudos sobre conforto térmico, arborização e adaptação às mudanças climáticas"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Classificação da ilha de calor: Apresenta uma classificação da intensidade das ilhas de calor urbanas, permitindo identificar e comparar diferentes condições térmicas nas áreas urbanizadas. O produto complementa o mapeamento de intensidade das ilhas de calor de superfície, facilitando a interpretação espacial das diferenças de temperatura entre as áreas urbanas e seu entorno não urbanizado. Os dados são derivados de imagens Landsat 8 e 9, referentes ao período de 2020 a 2024. A classificação pode contribuir para a identificação de setores urbanos com maior aquecimento superficial e para o planejamento de ações de adaptação climática, ampliação da cobertura vegetal e qualificação ambiental das cidades."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Luz Noturna: Apresenta dados anuais de radiância da iluminação artificial noturna em todo o território brasileiro, permitindo identificar a distribuição e a intensidade da luminosidade associada às atividades humanas. O produto possibilita acompanhar mudanças na iluminação de áreas urbanas e rurais, identificar padrões de expansão da ocupação humana e avaliar a presença de fontes de iluminação nas proximidades de ambientes naturais. O mapeamento utiliza observações diárias do sensor VIIRS, disponibilizadas pelo produto NASA Black Marble para estimar a radiância anual. A série histórica contempla o período de 2013 a 2025 e pode subsidiar estudos sobre expansão urbana, infraestrutura, poluição luminosa e seus possíveis efeitos sobre a biodiversidade, especialmente sobre a fauna de hábitos noturnos Para mais informações sobre os métodos de luz artificial noturna, acesse o ATDB em MapBiomas. Para mais informações sobre o método, acesse o ATBD em",
+                        {
+                            "text": " https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/areas-urbanizadas/urbanizacao-anual/",
+                            "url": "https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/areas-urbanizadas/urbanizacao-anual/"
+                        },
+                        ". Essas informações foram obtidas a partir da análise de imagens dos satélites Landsat 5, 7, 8 e 9, com 30 metros de resolução, referentes ao período analisado, que são processadas em nuvem no Google Earth Engine, utilizando algoritmos de inteligência artificial."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Para mais informações sobre o método, acesse o ATBD em",
+                        {
+                            "text": "https://brasil.mapbiomas.org/wp-content/uploads/sites/3/2026/09/ATBD-General-Collection-11-versao-ALAN_verFINAL.pdf",
+                            "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/3/2026/09/ATBD-General-Collection-11-versao-ALAN_verFINAL.pdf"
+                        },
+                        " . Essas informações foram obtidas a partir das observações diárias do produto NASA Black Marble VNP46A2 (Coleção 2), do sensor VIIRS/DNB a bordo do satélite Suomi NPP."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Caso tenha sugestões, críticas e ideias para aprimorar o produto, entre em contato pelo e-mail: ",
+                        {
+                            "text": "contato@mapbiomas.org",
+                            "url": "mailto:contato@mapbiomas.org"
+                        },
+                        ". Os dados do MapBiomas são públicos, abertos e gratuitos sob licença CC-BY e mediante a referência da fonte observando o seguinte formato: \"Projeto MapBiomas – Coleção [versão] da Série Anual de Mapas de Cobertura e Uso da Terra do Brasil, acessado em [data] através do link: [LINK]\"."
+                    ]
+                }
+            ]
+        },
+        "mapbiomas-argentina": {
+            "label": "MapBiomas Urbano Argentina",
+            "language": "es-ES",
+            "source": "platform",
+            "paragraphs": [
+                {
+                    "heading": false,
+                    "parts": [
+                        "La primera versión del módulo Urbano de MapBiomas presenta el mapeo detallado de las áreas urbanizadas de Argentina y variables asociadas, cubriendo el período entre 1985 y 2025."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Esta versión incluye las capas \"Períodos de Urbanización\" que presentan los datos en intervalos de 5 años, “Pendiente Urbana” donde se identifica en cada mancha los rangos de pendiente, de “Altura en Relación con los drenajes” y \"Vegetación Urbana\". Esta última capa, identifica los píxeles dentro de la mancha que tienen vegetación como también mapea el tipo de vegetación que se encuentra por fuera de la mancha urbana, esta clasificación se obtiene de la colección 3 de MapBiomas argentina."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "El módulo se basa en la Colección 3 de los mapas anuales de cobertura y uso del suelo de Argentina de MapBiomas. Para más información sobre el método, acceda al ATBD en",
+                        {
+                            "text": "https://argentina.mapbiomas.org/descargas/documentos-metodologicos-atbd/",
+                            "url": "https://argentina.mapbiomas.org/descargas/documentos-metodologicos-atbd/"
+                        },
+                        ". Esta información se obtuvo a partir del análisis de imágenes de los satélites Landsat 5, 7, 8 y 9, con 30 metros de resolución, referentes al período analizado, que son procesadas en la nube en Google Earth Engine, utilizando algoritmos de inteligencia artificial."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Si tiene sugerencias, críticas e ideas para mejorar el producto, póngase en contacto por correo electrónico: ",
+                        {
+                            "text": "contato@mapbiomas.org",
+                            "url": "mailto:contato@mapbiomas.org"
+                        },
+                        ". Los datos de MapBiomas son públicos, abiertos y gratuitos bajo licencia CC-BY 4.0 y mediante la referencia de la fuente observando el siguiente formato: \"MapBiomas – Colección [versión] de la Serie [anual/mensual] de Mapas de Cobertura y Uso del Suelo / Fuego / Agua / Urbano de Argentina, consultada el [fecha] a través del enlace: [enlace]\"."
+                    ]
+                }
+            ]
+        }
     }
 };
 

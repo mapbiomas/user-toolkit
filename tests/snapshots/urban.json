@@ -1,0 +1,87 @@
+{
+ "toolkit": "urban",
+ "version": "1.0.0",
+ "regions": {
+  "mapbiomas-brazil": {
+   "collections": {
+    "collection-3": [
+     "urban_area",
+     "urbanization_periods",
+     "urban_vegetation",
+     "urban_slope",
+     "height_above_nearest_drainage"
+    ],
+    "heat-island-beta": [
+     "heat_island_classification",
+     "heat_island_intensity"
+    ]
+   },
+   "flow": {
+    "collection": "collection-3",
+    "tables": 40,
+    "table": "AMACRO (IBGE, 2026)",
+    "dataType": "urban_area",
+    "layer": "Feature A 2025",
+    "mapLayers": [
+     "Feature A 2025"
+    ],
+    "exports": [
+     {
+      "kind": "image.toDrive",
+      "description": "mapbiomas_brazil-collection_3-urban_area-feature_a-2025",
+      "fileNamePrefix": "mapbiomas_brazil-collection_3-urban_area-feature_a-2025",
+      "folder": "MAPBIOMAS-EXPORT",
+      "scale": 30,
+      "fileFormat": "GeoTIFF"
+     },
+     {
+      "kind": "table.toDrive",
+      "description": "mapbiomas_brazil-collection_3-urban_area-feature_a-area",
+      "fileNamePrefix": "mapbiomas_brazil-collection_3-urban_area-feature_a-area",
+      "folder": "MAPBIOMAS-EXPORT",
+      "fileFormat": "CSV"
+     }
+    ]
+   }
+  },
+  "mapbiomas-argentina": {
+   "collections": {
+    "collection-1": [
+     "urban_area",
+     "urbanization_periods",
+     "urban_vegetation",
+     "urban_slope",
+     "height_above_nearest_drainage"
+    ]
+   },
+   "flow": {
+    "collection": "collection-1",
+    "tables": 11,
+    "table": "Country",
+    "dataType": "urban_area",
+    "layer": "Feature A 2025",
+    "mapLayers": [
+     "Feature A 2025"
+    ],
+    "exports": [
+     {
+      "kind": "image.toDrive",
+      "description": "mapbiomas_argentina-collection_1-urban_area-feature_a-2025",
+      "fileNamePrefix": "mapbiomas_argentina-collection_1-urban_area-feature_a-2025",
+      "folder": "MAPBIOMAS-EXPORT",
+      "scale": 30,
+      "fileFormat": "GeoTIFF"
+     },
+     {
+      "kind": "table.toDrive",
+      "description": "mapbiomas_argentina-collection_1-urban_area-feature_a-area",
+      "fileNamePrefix": "mapbiomas_argentina-collection_1-urban_area-feature_a-area",
+      "folder": "MAPBIOMAS-EXPORT",
+      "fileFormat": "CSV"
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}
