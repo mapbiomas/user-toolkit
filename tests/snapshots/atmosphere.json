@@ -1,0 +1,65 @@
+{
+ "toolkit": "atmosphere",
+ "version": "1.0.0",
+ "regions": {
+  "mapbiomas-brazil": {
+   "collections": {
+    "collection-2": [
+     "air_temperature_mean",
+     "temperature_anomaly",
+     "air_temperature_maximum",
+     "air_temperature_minimum",
+     "heatwave_days",
+     "air_temperature_mean_monthly",
+     "temperature_anomaly_monthly",
+     "air_temperature_minimum_monthly",
+     "air_temperature_maximum_monthly",
+     "heatwave_days_monthly",
+     "air_temperature_trend_mean",
+     "air_temperature_trend_minimum",
+     "air_temperature_trend_maximum",
+     "precipitation",
+     "precipitation_anomaly",
+     "rain_free_days",
+     "persistent_rain",
+     "precipitation_monthly",
+     "precipitation_anomaly_monthly",
+     "rain_free_days_monthly",
+     "persistent_rain_monthly",
+     "pm2p5",
+     "pm10",
+     "pm2p5_monthly",
+     "pm10_monthly"
+    ]
+   },
+   "flow": {
+    "collection": "collection-2",
+    "tables": 40,
+    "table": "AMACRO (IBGE, 2026)",
+    "dataType": "air_temperature_mean",
+    "layer": "Feature A 2025",
+    "mapLayers": [
+     "Feature A 2025"
+    ],
+    "exports": [
+     {
+      "kind": "image.toDrive",
+      "description": "mapbiomas_brazil-collection_2-air_temperature_mean-feature_a-2025",
+      "fileNamePrefix": "mapbiomas_brazil-collection_2-air_temperature_mean-feature_a-2025",
+      "folder": "MAPBIOMAS-EXPORT",
+      "scale": 11132,
+      "fileFormat": "GeoTIFF"
+     },
+     {
+      "kind": "table.toDrive",
+      "description": "mapbiomas_brazil-collection_2-air_temperature_mean-feature_a-statistics",
+      "fileNamePrefix": "mapbiomas_brazil-collection_2-air_temperature_mean-feature_a-statistics",
+      "folder": "MAPBIOMAS-EXPORT",
+      "fileFormat": "CSV"
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

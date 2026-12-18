@@ -40,6 +40,7 @@ The **User Toolkit** is a set of Google Earth Engine (GEE) Code Editor apps that
 | **Carbon** (beta) | Aboveground biomass carbon (t C/ha), 2013-2025; the area CSV gives the stock and mean per land cover class | Brazil C1 | [carbon](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-carbon.js) |
 | **Degradation** | Edge area and age, patch size, morphology, isolation, fire, secondary vegetation age, canopy disturbance, selective logging | Brazil C10.1 | [degradation](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-degradation.js) |
 | **Urban** | Annual urbanized area, urbanization periods, urban vegetation, urban slope, height above the nearest drainage; heat island classification and intensity (Brazil, beta) | Brazil C3, Argentina C1 | [urban](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-urban.js) |
+| **Atmosphere** (beta) | Air temperature (mean, maximum, minimum, anomaly), heat wave days, precipitation and its anomaly, rain-free and persistent rain days, PM2.5 and PM10: annual and monthly, plus the 1991-2020 temperature trend. The map shows the values in continuous colours on the uneven scale of the platform legends; the GeoTIFF has the values and the CSV their mean, minimum and maximum | Brazil C2 | [atmosphere](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-atmosphere.js) |
 
 There are also small helper scripts: `calculate-area`, `calculate-area-using-vector`, and three for downloading Landsat mosaics.
 
@@ -232,6 +233,7 @@ Land use and land cover toolkit (`mapbiomas-user-toolkit-lulc.js`). Each script 
 | degradation | 1.0.0 |
 | carbon | 1.0.0 |
 | urban | 1.0.0 |
+| atmosphere | 1.0.0 |
 
 <details>
 <summary>Land use and land cover release history</summary>

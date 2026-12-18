@@ -24,6 +24,55 @@
  */
 
 var notes = {
+    "atmosphere": {
+        "mapbiomas-brazil": {
+            "label": "MapBiomas Atmosfera Brasil",
+            "language": "pt-BR",
+            "source": "platform",
+            "paragraphs": [
+                {
+                    "heading": false,
+                    "parts": [
+                        "NOTA INFORMATIVA - ATMOSFERA"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Atualizado em: 12/2026"
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "O módulo MapBiomas Atmosfera Coleção 2 disponibiliza uma base de dados atmosféricos harmonizada para todo o território brasileiro entre 1985 e 2025. A partir da integração de diferentes fontes globais (ERA5-Land, GPM, CAMS), foram geradas variáveis como temperatura média, anomalias térmicas e pluviométricas, dias de chuva persistente, dias sem chuva, dias de onda de calor e tendência de temperatura, além de dados de poluentes atmosféricos (material particulado inalável MP10 e fino MP2.5). Os dados são mensais, reamostrados em uma grade regular com 0,1 grau de resolução (cerca de 10 km). As séries foram validadas com estações meteorológicas de superfície. Os dados de material particulado são estimativas de um modelo global (CAMS) e podem apresentar vieses de até 40%, e não devem ser utilizados para fim regulatórios ou comparação direta com padrões de qualidade do ar."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Os dados são disponibilizados via plataforma interativa e podem ser cruzados com os mapas anuais de cobertura e uso da terra no Brasil da Coleção 11 do MapBiomas."
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Caso tenha sugestões, críticas e ideias para aprimorar o produto entre em contato pelo e-mail: ",
+                        {
+                            "text": "contato@mapbiomas.org",
+                            "url": "mailto:contato@mapbiomas.org"
+                        }
+                    ]
+                },
+                {
+                    "heading": false,
+                    "parts": [
+                        "Os dados do MapBiomas são públicos, abertos e gratuitos sob licença CC-BY e mediante a referência da fonte observando o seguinte formato: \"Projeto MapBiomas - Coleção [versão] da Atmosfera, acessado em [data] pelo link: [LINK]\"."
+                    ]
+                }
+            ]
+        }
+    },
     "carbon": {
         "mapbiomas-brazil": {
             "label": "MapBiomas Carbono Brasil",
