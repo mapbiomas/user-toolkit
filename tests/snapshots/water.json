@@ -1,6 +1,6 @@
 {
  "toolkit": "water",
- "version": "2.3.0",
+ "version": "2.4.0",
  "regions": {
   "mapbiomas-amazon": {
    "collections": {
@@ -40,7 +40,10 @@
   "mapbiomas-brazil": {
    "collections": {
     "collection-5.0": [
-     "annual_water_coverage"
+     "annual_water_coverage",
+     "water_bodies",
+     "monthly_water_coverage",
+     "water_trend"
     ],
     "collection-3.0": [
      "annual_water_coverage",

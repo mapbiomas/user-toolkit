@@ -32,7 +32,7 @@ The **User Toolkit** is a set of Google Earth Engine (GEE) Code Editor apps that
 | **Land use and land cover** | Annual coverage, transitions and quality | 17 regions (below) | [lulc](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-lulc.js) |
 | **Deforestation and secondary vegetation** | Vegetation suppression, regrowth and secondary vegetation age | Brazil C11, Peru/Bolivia/Uruguay C4, Argentina/Paraguay C3, Colombia C2, Indonesia C5 | [deforestation-regeneration](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-deforestation-regeneration.js) |
 | **Fire** | Annual and monthly burned area, frequency, accumulated area, year of last fire, severity, scar size | Brazil C5 and monthly monitor; Argentina, Bolivia, Chile, Colombia, Ecuador and Venezuela C1; Indonesia, Paraguay and Peru C2 | [fire](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-fire.js) |
-| **Water** | Annual water surface and frequency | Brazil C5, Pan-Amazon countries | [water](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-water.js) |
+| **Water** | Annual water surface and frequency; in Brazil C5 also water body types, monthly water surface (1985-2025) and water surface trend | Brazil C5, Pan-Amazon countries | [water](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-water.js) |
 | **Irrigation and agriculture** | Irrigation systems; second crop (2000-2025), annual and mean cropping frequency (2017-2025) | Brazil C11 | [irrigation](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-irrigation.js) |
 | **Mining** | Mined substances (industrial and artisanal mining) | Brazil C11 | [mining](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-mining.js) |
 | **Pasture** | Pasture quality and vigor | Brazil C11 | [pasture](https://code.earthengine.google.com/?scriptPath=users/mapbiomas/user-toolkit:mapbiomas-user-toolkit-pasture.js) |
@@ -225,7 +225,7 @@ Land use and land cover toolkit (`mapbiomas-user-toolkit-lulc.js`). Each script 
 | lulc | 2.4.0 |
 | deforestation-regeneration | 2.3.0 |
 | fire | 2.6.0 |
-| water | 2.3.0 |
+| water | 2.4.0 |
 | irrigation | 2.2.0 |
 | mining | 2.1.2 |
 | pasture | 2.1.2 |

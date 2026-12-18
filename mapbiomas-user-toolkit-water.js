@@ -42,6 +42,10 @@
  *            (annual water)
  *    2.3.0 - Loads colombia and peru 3.0, and venezuela 4.0 (annual water). The annual
  *            water is self-masked on load: colombia 3.0 stores 0 outside the water
+ *    2.4.0 - Brazil collection 5.0 gets water body types (1985-2025), monthly water
+ *            surface (1985-2025) and water surface trend (1989-2025), with the
+ *            platform legends; a legend under the data type, and class names in
+ *            the area CSV
  * 
  * @see
  *      Get the MapBiomas exported data in your "Google Drive/MAPBIOMAS-EXPORT" folder
@@ -51,6 +55,7 @@
 var palettes = require('users/mapbiomas/modules:Palettes.js');
 var Logos = require('users/mapbiomas/user-toolkit:core/v1/logos.js');
 var Basemaps = require('users/mapbiomas/user-toolkit:core/v1/basemaps.js');
+var Legend = require('users/mapbiomas/user-toolkit:core/v1/legend.js');
 
 var Area = require('users/mapbiomas/user-toolkit:core/v1/area.js');
 var Naming = require('users/mapbiomas/user-toolkit:core/v1/naming.js');
@@ -71,7 +76,7 @@ var App = {
 
     options: {
 
-        version: '2.3.0',
+        version: '2.4.0',
 
 
         logo: {
@@ -109,6 +114,9 @@ var App = {
         bandsNames: {
             'annual_water_coverage': 'annual_water_coverage_',
             'water_frequency': 'water_frequency_',
+            'water_bodies': 'water_bodies_',
+            'monthly_water_coverage': 'monthly_water_coverage_',
+            'water_trend': 'water_trend_',
             // 'cumulated_water_coverage': 'water_coverage_',
             // 'monthly_water_coverage': 'water_coverage_',
         },
@@ -125,6 +133,9 @@ var App = {
         fileDimensions: {
             'annual_water_coverage': 256 * 124,
             'water_frequency': 256 * 124,
+            'water_bodies': 256 * 124,
+            'monthly_water_coverage': 256 * 124,
+            'water_trend': 256 * 124,
             // 'cumulated_water_coverage': 256 * 124,
             // 'monthly_water_coverage': 256 * 124,
 
@@ -138,6 +149,18 @@ var App = {
             'water_frequency': {
                 'min': 1,
                 'max': 36
+            },
+            'water_bodies': {
+                'min': 1,
+                'max': 6
+            },
+            'monthly_water_coverage': {
+                'min': 1,
+                'max': 12
+            },
+            'water_trend': {
+                'min': 1,
+                'max': 6
             },
             // 'cumulated_water_coverage': {
             //     'min': 0,
@@ -158,6 +181,15 @@ var App = {
                 '#ffffff',
                 '#0101c1'
             ],
+            // 1 natural, 3 reservoir, 4 hydroelectric, 6 aquaculture (2 is the
+            // "anthropogenic" group, never stored; 5 is unused)
+            'water_bodies': ['#0000ff', '#00C4D9', '#00C4D9', '#E6528B', '#000000', '#091077'],
+            // the value of each monthly image is its month
+            'monthly_water_coverage': [
+                '#E6F2FF', '#CCE5FF', '#B3D8FF', '#99CCFF', '#80BFFF', '#66B2FF',
+                '#4DA6FF', '#3399FF', '#1A8CFF', '#007FFF', '#0066CC', '#004080'
+            ],
+            'water_trend': ['#B2182B', '#EF8A62', '#FDDBC7', '#D1E5F0', '#67A9CF', '#2166AC'],
             'water_frequency': [
                 '#e5e5ff',
                 '#ccccff',
@@ -189,6 +221,54 @@ var App = {
         taskid: 1,
 
         bufferDistance: 0,
+
+        // class names of the area CSV, from the platform legends (English
+        // names); the data types not listed keep the class number
+        classNames: {
+            'annual_water_coverage': {1: 'Water'},
+            'water_bodies': {
+                1: 'Natural',
+                3: 'Anthropogenic - Reservoir',
+                4: 'Anthropogenic - Hydroelectric',
+                6: 'Anthropogenic - Aquaculture'
+            },
+            'monthly_water_coverage': {
+                1: 'January', 2: 'February', 3: 'March', 4: 'April', 5: 'May', 6: 'June',
+                7: 'July', 8: 'August', 9: 'September', 10: 'October', 11: 'November', 12: 'December'
+            },
+            'water_trend': {
+                1: '<= -0.66 - Sharp decline',
+                2: '-0.66 to -0.33 - Moderate decrease',
+                3: '-0.33 to 0 - Slight decrease',
+                4: '0 to 0.33 - Slight increase',
+                5: '0.33 to 0.66 - Moderate increase',
+                6: '>= 0.66 - Sharp increase'
+            }
+        },
+
+        // the legend under the data type select
+        legends: {
+            'annual_water_coverage': [
+                ['#0101c1', 1, 'Water']
+            ],
+            'water_bodies': [
+                ['#0000ff', 1, 'Natural'],
+                ['#00C4D9', 3, 'Anthropogenic - Reservoir'],
+                ['#E6528B', 4, 'Anthropogenic - Hydroelectric'],
+                ['#091077', 6, 'Anthropogenic - Aquaculture']
+            ],
+            'monthly_water_coverage': [
+                ['#80BFFF', null, 'Water in the month'],
+            ],
+            'water_trend': [
+                ['#B2182B', 1, '<= -0.66 - Sharp decline'],
+                ['#EF8A62', 2, '-0.66 to -0.33 - Moderate decrease'],
+                ['#FDDBC7', 3, '-0.33 to 0 - Slight decrease'],
+                ['#D1E5F0', 4, '0 to 0.33 - Slight increase'],
+                ['#67A9CF', 5, '0.33 to 0.66 - Moderate increase'],
+                ['#2166AC', 6, '>= 0.66 - Sharp increase']
+            ]
+        },
 
         className: {
             1: "Forest",
@@ -239,6 +319,74 @@ var App = {
 
         this.ui.init();
 
+    },
+
+    /**
+     * The collection the panel has selected.
+     */
+    collection: function () {
+        var regionName = App.ui.form.selectRegion.getValue();
+        var collectionName = App.ui.form.selectCollection.getValue();
+
+        return App.options.collections[regionName][collectionName];
+    },
+
+    /**
+     * One period of a data type, as a single band named `<data type>_<period>`.
+     * The monthly water is an ImageCollection with one image per month, so
+     * that one is read on demand: 492 months are too many to stack up front.
+     */
+    band: function (dataType, period) {
+
+        var collection = App.collection();
+
+        if ((collection.load || {})[dataType] === 'by-month') {
+            var parts = period.split('_');
+
+            return ee.Image(ee.ImageCollection(collection.assets[dataType])
+                .filter(ee.Filter.eq('year', parseInt(parts[0], 10)))
+                .filter(ee.Filter.eq('month', parts[1]))
+                .first())
+                .rename(App.options.bandsNames[dataType] + period);
+        }
+
+        return App.options.data[dataType].select([App.options.bandsNames[dataType] + period]);
+    },
+
+    /**
+     * What the map draws and the area CSV counts. The water trend is a value
+     * from -1 to 1, sorted into the platform's six classes; a value on the
+     * boundary of two classes goes to the one it starts, so 0 is "slight
+     * increase". The GeoTIFF keeps the value itself.
+     */
+    classesOf: function (dataType, image) {
+
+        if (dataType !== 'water_trend') {
+            return image;
+        }
+
+        return image.multiply(0).add(1)
+            .add(image.gte(-0.66)).add(image.gte(-0.33)).add(image.gte(0))
+            .add(image.gte(0.33)).add(image.gte(0.66))
+            .byte();
+    },
+
+    /**
+     * The legend of a data type under the data type select.
+     */
+    showLegend: function (dataType) {
+
+        App.ui.form.panelLegend.clear();
+
+        var layers = App.options.legends[dataType];
+
+        if (layers) {
+            App.ui.form.panelLegend.add(Legend.getLegend({
+                'title': 'Legend',
+                'layers': layers,
+                'orientation': 'vertical'
+            }));
+        }
     },
 
     /**
@@ -327,17 +475,28 @@ var App = {
                     ee.Number(1).evaluate(
                         function (a) {
 
-                            var assets = App.options.collections[regionName][collectioName].assets;
+                            var collection = App.options.collections[regionName][collectioName];
+                            var assets = collection.assets;
 
                             // as coleções novas publicam as bandas como classification_YYYY (o Equador C4,
                             // annual_classification_YYYY) e não têm frequência
-                            App.options.data.annual_water_coverage = ee.Image(assets.annual_water_coverage)
-                                .regexpRename('^(annual_)?classification', 'annual_water_coverage')
-                                // a Colômbia C3 grava 0 fora da água; as demais já vêm mascaradas
-                                .selfMask();
+                            App.options.data = {};
 
-                            App.options.data.water_frequency = assets.water_frequency ?
-                                ee.Image(assets.water_frequency) : null;
+                            Object.keys(assets).forEach(function (key) {
+                                if ((collection.load || {})[key] === 'by-month') {
+                                    return;  // lida por período, em App.band()
+                                }
+
+                                App.options.data[key] = ee.Image(assets[key])
+                                    .regexpRename('^(annual_)?classification', key);
+                            });
+
+                            // a Colômbia C3 grava 0 fora da água; as demais já vêm mascaradas
+                            App.options.data.annual_water_coverage =
+                                App.options.data.annual_water_coverage.selfMask();
+
+                            App.ui.setDataType('annual_water_coverage');
+                            App.showLegend('annual_water_coverage');
 
                             var year = App.options.collections[regionName][collectioName].periods.annual_water_coverage.slice(-1)[0];
 
@@ -486,11 +645,14 @@ var App = {
                     var collectionName = App.ui.form.selectCollection.getValue();
 
                     App.ui.form.selectDataType = ui.Select({
-                        'items': Object.keys(App.options.collections[regionName][collectionName].periods),
+                        // the order of the assets is the order of the platform theme
+                        'items': Object.keys(App.options.collections[regionName][collectionName].assets),
                         'placeholder': 'select data type',
                         'onChange': function (dataType) {
 
                             App.ui.setDataType(dataType);
+
+                            App.showLegend(dataType);
 
                             App.ui.makeLayersList(
                                 App.tableShortName(),
@@ -529,8 +691,7 @@ var App = {
 
         addImageLayer: function (period, label, region) {
 
-            var image = App.options.data[App.options.dataType]
-                .select([App.options.bandsNames[App.options.dataType] + period])
+            var image = App.classesOf(App.options.dataType, App.band(App.options.dataType, period))
                 .clip(region);
 
             var imageLayer = ui.Map.Layer({
@@ -603,8 +764,7 @@ var App = {
                     var fileName = Exports.fileName(
                         [regionName, collectionName, App.options.dataType, featureName, period]);
 
-                    var data = App.options.data[App.options.dataType]
-                        .select([App.options.bandsNames[App.options.dataType] + period]);
+                    var data = App.band(App.options.dataType, period);
 
                     var region = Exports.regionOf(
                         App.options.activeFeature, App.options.bufferDistance);
@@ -618,7 +778,7 @@ var App = {
                         'fileDimensions': App.options.fileDimensions[App.options.dataType]
                     });
 
-                    bandIds.push(App.options.bandsNames[App.options.dataType] + period);
+                    bandIds.push(period);
                 }
             }
 
@@ -630,10 +790,15 @@ var App = {
 
             var geometry = App.options.activeFeature.geometry().bounds();
 
-            var areas = bandIds.map(
-                function (band) {
+            var dataType = App.options.dataType;
+            var names = App.options.classNames[dataType];
 
-                    var image = App.options.data[App.options.dataType].select(band);
+            var areas = bandIds.map(
+                function (period) {
+
+                    var band = App.options.bandsNames[dataType] + period;
+
+                    var image = App.classesOf(dataType, App.band(dataType, period));
 
                     var area = Area.calculate({
                         "image": image,
@@ -652,6 +817,11 @@ var App = {
                             //     .get(ee.Number(feature.get('class')));
 
                             className = ee.Number(feature.get('class'));
+
+                            if (names) {
+                                var code = className.int().format('%d');
+                                className = ee.Dictionary(names).get(code, code);
+                            }
 
                             return feature.set('class_name', className).set('band', band);
                         }
@@ -727,6 +897,7 @@ var App = {
                 this.panelMain.add(this.panelProperties);
                 this.panelMain.add(this.panelFeature);
                 this.panelMain.add(this.panelDataType);
+                this.panelMain.add(this.panelLegend);
                 this.panelMain.add(this.panelBuffer);
 
                 this.panelMain.add(this.labelLayers);
@@ -788,6 +959,13 @@ var App = {
             }),
 
             panelFeature: ui.Panel({
+                'layout': ui.Panel.Layout.flow('vertical'),
+                'style': {
+                    'stretch': 'horizontal'
+                },
+            }),
+
+            panelLegend: ui.Panel({
                 'layout': ui.Panel.Layout.flow('vertical'),
                 'style': {
                     'stretch': 'horizontal'
