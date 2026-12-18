@@ -34,6 +34,9 @@
  *            which stopped answering
  *    2.1.2 - The logo comes from core/v1/logos.js as a data URI: the Code Editor
  *            shows a blank label for an image URL on another site
+ *    2.2.0 - Collection 11.0 gets the other layers of the agriculture module: second
+ *            crop (2000-2025), annual cropping frequency (2017-2025) and mean
+ *            cropping frequency (2017-2025), with the platform legends
  * 
  * @see
  *      Get the MapBiomas exported data in your "Google Drive/MAPBIOMAS-EXPORT" folder
@@ -64,7 +67,7 @@ var App = {
 
     options: {
 
-        version: '2.1.2',
+        version: '2.2.0',
 
         logo: {
             image: Logos.toolkit
@@ -78,9 +81,11 @@ var App = {
             'mapbiomas-brazil'
         ]),
 
-        bandsNames: { //TODO: ajustar o nome das bandas no asset publico
+        bandsNames: {
             'irrigated_agriculture': 'irrigated_agriculture',
-
+            'second_crop': 'second_crop',
+            'annual_cropping_frequency': 'annual_cropping_frequency',
+            'mean_cropping_frequency': 'mean_cropping_frequency',
         },
 
         dataType: 'irrigated_agriculture',
@@ -91,7 +96,9 @@ var App = {
 
         fileDimensions: {
             'irrigated_agriculture': 256 * 124,
-            // 'agriculture': 256 * 124,
+            'second_crop': 256 * 124,
+            'annual_cropping_frequency': 256 * 124,
+            'mean_cropping_frequency': 256 * 124,
         },
 
         ranges: {
@@ -99,9 +106,17 @@ var App = {
                 'min': 1,
                 'max': 3
             },
-            'agriculture': {
-                'min': 0,
-                'max': 1 //TODO: ajustar os params min e max para visualização
+            'second_crop': {
+                'min': 1,
+                'max': 62
+            },
+            'annual_cropping_frequency': {
+                'min': 1,
+                'max': 3
+            },
+            'mean_cropping_frequency': {
+                'min': 1,
+                'max': 5
             },
 
         },
@@ -113,10 +128,20 @@ var App = {
                 '#8B1DB9', // 3. Other irrigation systems
             ],
 
-            'agriculture': [
-                '#ffffff',
-                '#f500d0',
-            ],
+            // second crop codes are 1, 41 and 62: the palette runs over 1-62 and
+            // only those three colours are ever drawn
+            'second_crop': (function () {
+                var colours = {1: '#9A572F', 41: '#E57DC2', 62: '#C3B146'};
+                var palette = [];
+                for (var value = 1; value <= 62; value++) {
+                    palette.push(colours[value] || '#000000');
+                }
+                return palette;
+            })(),
+
+            'annual_cropping_frequency': ['#CBEEF3', '#F26A8D', '#880D1E'],
+
+            'mean_cropping_frequency': ['#c8f0f4', '#f5b3c8', '#f54ca9', '#9c0027', '#6e000e'],
 
         },
 
@@ -136,6 +161,61 @@ var App = {
                 3: 'Other irrigation systems',
             },
 
+            // from the platform legends of the agriculture theme (English names)
+            'second_crop': {
+                1: 'Second crop corn',
+                41: 'Other second crops / cover crops',
+                62: 'Second crop cotton',
+            },
+
+            'annual_cropping_frequency': {
+                1: '1 cycle',
+                2: '2 cycles',
+                3: '3 cycles',
+            },
+
+            'mean_cropping_frequency': {
+                1: '0.5 - 1.0 cycle',
+                2: '1.0 - 1.5 cycles',
+                3: '1.5 - 2.0 cycles',
+                4: '2.0 - 2.5 cycles',
+                5: '2.5 - 3.0 cycles',
+            },
+
+        },
+
+        // the legends of the data types other than irrigation, which has two
+        // (c11 and legacy) and is set by setLegendSet()
+        legends: {
+            'second_crop': {
+                "title": 'Legend',
+                "layers": [
+                    ['#9A572F', 1, 'Second crop corn'],
+                    ['#E57DC2', 41, 'Other second crops / cover crops'],
+                    ['#C3B146', 62, 'Second crop cotton'],
+                ],
+                "orientation": "vertical"
+            },
+            'annual_cropping_frequency': {
+                "title": 'Legend',
+                "layers": [
+                    ['#CBEEF3', 1, '1 cycle'],
+                    ['#F26A8D', 2, '2 cycles'],
+                    ['#880D1E', 3, '3 cycles'],
+                ],
+                "orientation": "vertical"
+            },
+            'mean_cropping_frequency': {
+                "title": 'Legend (mean cycles per year, 2017-2025)',
+                "layers": [
+                    ['#c8f0f4', 1, '0.5 - 1.0 cycle'],
+                    ['#f5b3c8', 2, '1.0 - 1.5 cycles'],
+                    ['#f54ca9', 3, '1.5 - 2.0 cycles'],
+                    ['#9c0027', 4, '2.0 - 2.5 cycles'],
+                    ['#6e000e', 5, '2.5 - 3.0 cycles'],
+                ],
+                "orientation": "vertical"
+            }
         },
 
         // Coleção 11: 2 passou a ser "outros sistemas" e 3 "inundação" (arroz).
@@ -192,8 +272,53 @@ var App = {
         App.options.className.irrigated_agriculture = set.className;
         App.options.legend.params = set.legend;
 
+        App.showLegend(App.options.dataType);
+    },
+
+    /**
+     * The legend of a data type under the panel.
+     */
+    showLegend: function (dataType) {
+
+        var params = dataType === 'irrigated_agriculture' ?
+            App.options.legend.params : App.options.legends[dataType];
+
         App.ui.form.panelLegend.clear();
-        App.ui.form.panelLegend.add(Legend.getLegend(set.legend));
+        App.ui.form.panelLegend.add(Legend.getLegend(params));
+    },
+
+    /**
+     * One data type of a collection, with one band per period named
+     * `<data type>_<period>`.
+     *
+     * - irrigation: collection 11 stores the class (1-3); older collections
+     *   store class * 100 + coverage;
+     * - mean cropping frequency: a single continuous band (mean cycles per
+     *   year), sorted into the platform's 0.5-cycle classes. A value on the
+     *   boundary of two classes (1.5, 2.0...) goes to the class it starts, so
+     *   2.0 cycles is "2.0 - 2.5 cycles";
+     * - the rest are classification_YYYY, with 0 where there is nothing.
+     */
+    loadAsset: function (collection, key) {
+
+        var image = ee.Image(collection.assets[key]);
+
+        if (key === 'irrigated_agriculture') {
+            image = image.regexpRename('^classification', key);
+
+            return collection.encoding === 'raw' ? image : image.divide(100).byte();
+        }
+
+        if (key === 'mean_cropping_frequency') {
+            var mean = image.select(0);
+
+            return mean.multiply(0).add(1)
+                .add(mean.gte(1)).add(mean.gte(1.5)).add(mean.gte(2)).add(mean.gte(2.5))
+                .byte()
+                .rename(key + '_' + collection.periods[key][0]);
+        }
+
+        return image.regexpRename('^classification', key).selfMask();
     },
 
     /**
@@ -282,14 +407,18 @@ var App = {
                         function (a) {
 
                             var collection = App.options.collections[regionName][collectioName];
+                            var keys = Object.keys(collection.assets);
 
-                            // a C11 publica as bandas como classification_YYYY e já traz a classe (1-3);
-                            // as anteriores guardam classe * 100 + cobertura
-                            var image = ee.Image(collection.assets.irrigated_agriculture)
-                                .regexpRename('^classification', 'irrigated_agriculture');
+                            App.options.data = {};
 
-                            App.options.data.irrigated_agriculture = collection.encoding === 'raw' ?
-                                image : image.divide(100).byte();
+                            keys.forEach(function (key) {
+                                App.options.data[key] = App.loadAsset(collection, key);
+                            });
+
+                            // collection 11 has the other layers of the agriculture
+                            // module; the older ones only irrigation
+                            App.ui.setDataType('irrigated_agriculture');
+                            App.ui.form.selectDataType.items().reset(keys);
 
                             App.setLegendSet(collection);
 
@@ -868,7 +997,6 @@ var App = {
             selectDataType: ui.Select({
                 'items': [
                     'irrigated_agriculture',
-                    // 'agriculture',
                 ],
                 'placeholder': 'Data type',
                 'style': {
@@ -881,6 +1009,8 @@ var App = {
                     var collectionName = App.ui.form.selectCollection.getValue();
 
                     App.ui.setDataType(dataType);
+
+                    App.showLegend(dataType);
 
                     App.ui.makeLayersList(
                         App.tableShortName(),

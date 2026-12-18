@@ -62,9 +62,10 @@ var Exports = require('users/mapbiomas/user-toolkit:core/v1/export.js');
  * The rules and colours are copied from the legends' `aggregations` and items
  * on the platform; the names are written from the numbers, because some of the
  * platform's names don't match its own ranges. A `range` holds the values from
- * `from` (included) up to `to` (excluded; included in the last class); a
- * `value` holds that exact value and wins over a range. knotsOf() turns them
- * into the colour scale of the map.
+ * `from` to `to`, both included, as on the platform; a value on the boundary
+ * of two ranges falls where they meet on the colour scale, so it gets the same
+ * colour from either side. A `value` holds that exact value and wins over a
+ * range. knotsOf() turns them into the colour scale of the map.
  */
 var LEGEND = {
     // annual-land-surface-temperature-4y02oq

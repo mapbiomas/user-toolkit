@@ -149,10 +149,14 @@ var collections = {
         'collection-11.0': {
             'assets': {
                 'irrigated_agriculture': 'projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_agriculture_irrigation_systems_v1',
+                'second_crop': 'projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_agriculture_second_crop_v1',
+                'annual_cropping_frequency': 'projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_agriculture_number_cycles_v1',
+                'mean_cropping_frequency': 'projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_agriculture_number_cycles_mean_v1',
             },
-            'encoding': 'raw',
-            'legend': 'c11',
             'periods': {
+                'mean_cropping_frequency': [
+                    '2017_2025'
+                ],
                 'irrigated_agriculture': [
                     '1985', '1986', '1987', '1988',
                     '1989', '1990', '1991', '1992',
@@ -166,7 +170,23 @@ var collections = {
                     '2021', '2022', '2023', '2024',
                     '2025'
                 ],
+                'second_crop': [
+                    '2000', '2001', '2002', '2003',
+                    '2004', '2005', '2006', '2007',
+                    '2008', '2009', '2010', '2011',
+                    '2012', '2013', '2014', '2015',
+                    '2016', '2017', '2018', '2019',
+                    '2020', '2021', '2022', '2023',
+                    '2024', '2025'
+                ],
+                'annual_cropping_frequency': [
+                    '2017', '2018', '2019', '2020',
+                    '2021', '2022', '2023', '2024',
+                    '2025'
+                ],
             },
+            'encoding': 'raw',
+            'legend': 'c11',
         },
     },
 };
